@@ -217,6 +217,7 @@ footer .src{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);fo
 
 <nav><div class="wrap">
   <a href="#s1">① 三条时间轴</a>
+  <a href="#s1b">✦ 毛坯专属</a>
   <a href="#s2">② 行情雷达</a>
   <a href="#s3">③ 武汉 12 个月</a>
   <a href="#s4">④ 2027 两个方案</a>
@@ -232,6 +233,21 @@ footer .src{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);fo
   <div class="sh"><span class="num">01</span><h2>先分清三条时间轴</h2></div>
   <p class="lead">装修里最容易亏钱的动作，是把「我定好型号了」「我下单了」「我收货了」当成一件事。其实是三件，卡在三个完全不同的节点上。真正不可逆的只有 <b>T1</b>——型号尺寸一旦影响水电和柜体开孔，改不动。</p>
   <div class="tiers" id="tiers"></div>
+</div></section>
+
+<section id="s1b"><div class="wrap">
+  <div class="sh"><span class="num">毛坯</span><h2>毛坯交付，这个前提改变了 4 件事</h2></div>
+  <p class="lead">毛坯不是「精装房去掉家具」，它是<b>全屋水电从零重做</b>。这意味着 T1「定型号」的权重被放大——定错不是改插座，是砸墙。另外三件事也跟精装房、二手房不一样。</p>
+  <div class="avs" id="mh"></div>
+  <h3 class="mid">开工前 30 天必须定死的 12 项（毛坯专属）</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>项目</th><th>为什么必须早定</th><th>错过的后果</th></tr></thead>
+    <tbody id="mhTb"></tbody>
+  </table></div>
+  <div class="flow" style="margin-top:18px">
+    <h4>毛坯的时间账：为什么 9 月开工要等到次年 5 月入住</h4>
+    <p style="margin-top:0">硬装 90–100 天 + 定制柜生产安装 30–45 天（部分可与油漆并行）+ 通风 1–3 个月 + CMA 检测 ≈ <b>8 个月</b>。毛坯没有旧装修要拆，拆改能压到 3–5 天，但<b>水电 + 防水这 25–30 天一天都不能省</b>——这是唯一一返工就要砸墙砸地的阶段。</p>
+  </div>
 </div></section>
 
 <section id="s2"><div class="wrap">
@@ -597,6 +613,34 @@ el('avs1', AV1.map(a => '<div class="av"><h5>' + a.h + '</h5><p>' + a.p + '</p><
 el('avs2', AV2.map(a => '<div class="av good"><h5>' + a.h + '</h5><p>' + a.p + '</p></div>').join(''));
 el('avs3', AV3.map(a => '<div class="av"><h5>' + a.h + '</h5><p>' + a.p + '</p></div>').join(''));
 el('todos', TODOS.map(t => '<div class="td"><i></i><p>' + t.t + '<br><span style="color:var(--tx3)">' + t.p + '</span></p></div>').join(''));
+
+const MH = [
+  {h:'① T1 的权重被放大', p:'毛坯的<b>水电是全屋重做</b>，插座、上下水、燃气、排烟孔全是新开的。定错型号不是「挪个插座」，是「砸墙」。所以毛坯的量房当天就可以开始定型号，比精装房更前置。'},
+  {h:'② 没有旧家电可抵', p:'以旧换新需要回收旧机，毛坯新房本身没有旧机。来源只能是你现在住的地方——<b>搬家前别急着把旧空调、旧冰箱、旧洗衣机处理掉</b>，留着做以旧换新抵扣，多数商家支持上门回收，旧机地址不必是新房。'},
+  {h:'③ 开发商做的部分先验再砸', p:'防水、地面找平、墙面抹灰、门窗。开发商防水质量参差，但<b>先做 48h 闭水再决定铲不铲</b>；找平层达标就别多花一遍钱。全砸一遍是常见浪费。'},
+  {h:'④ 交房即开工是陷阱', p:'空置 1–2 周观察墙体裂缝、外墙渗水、窗边渗漏。<b>雨季交房尤其要看</b>——开工前什么都没动，责任才界定得清；一动工，开发商就不认了。'}
+];
+el('mh', MH.map(x => '<div class="av good"><h5>' + x.h + '</h5><p>' + x.p + '</p></div>').join(''));
+
+const MH12 = [
+  ['01','拆改范围 + 承重墙确认','毛坯只有非承重墙能动，户型图上已标注剪力墙','动错结构：物业停工 + 恢复'],
+  ['02','卫生间是否下沉 / 降板','决定墙排、马桶移位、止水坎做法','贴完砖再改 = 砸地'],
+  ['03','淋浴区做法（淋浴房/浴帘/无隔断）','决定地漏位置、挡水条、防水返高 ≥1.8m','返高不足，渗到楼下'],
+  ['04','阳台封不封、封窗型材','决定阳台柜尺寸、晾晒、外机位、承重','柜子做完才封窗，尺寸全错'],
+  ['05','中央空调 / 新风 / 地暖','要占吊顶高度、开梁孔、定外机位','吊顶做完装不了'],
+  ['06','燃气表位 / 热水器类型','燃气管道不能私改，需报燃气公司审批','燃气验收不过'],
+  ['07','厨房布局 + 嵌入式电器型号','决定橱柜开孔、16A 回路、上下水位置','橱柜返工'],
+  ['08','智能开关零线 + 加深底盒','毛坯是唯一机会，封槽后无法补救','只能换单火开关'],
+  ['09','扫地机基站上下水','要预埋给排水 + 存水弯防返味','改管比机器还贵'],
+  ['10','全屋网络（弱电箱 / 网线 / AP 点位）','毛坯一次到位，后期加不了','只能走明线'],
+  ['11','主灯 / 无主灯回路','决定吊顶形态与线位','补线要开顶'],
+  ['12','门窗是否更换','拆窗必须在泥瓦之前','贴完砖再换窗，收口难看']
+];
+el('mhTb', MH12.map(r =>
+  '<tr><td style="color:var(--pick);font-weight:800;min-width:42px">' + r[0] + '</td>' +
+  '<td class="n">' + r[1] + '</td><td class="ver">' + r[2] + '</td>' +
+  '<td style="color:var(--up);min-width:160px;font-size:12.5px">' + r[3] + '</td></tr>'
+).join(''));
 
 window.addEventListener('scroll', () => {
   const h = document.documentElement.scrollHeight - window.innerHeight;
