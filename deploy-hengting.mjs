@@ -13,6 +13,7 @@ if (!TOKEN) { console.error('用法: node deploy-hengting.mjs <github_token>'); 
 const REPO = 'jiaweifengNN/zhuangxiu';
 const BRANCH = 'main';
 const FILES = [
+  { local: 'huxing-3d.html', remote: 'huxing-3d.html', msg: 'feat: 新增约98㎡南向三居交互式3D户型推演页' },
   { local: 'caigou-shijianbiao.html', remote: 'caigou-shijianbiao.html', msg: 'feat: 新增采购时机×装修窗口 2027 武汉作战地图' },
   { local: 'hengting-weihe.html', remote: 'hengting-weihe.html', msg: 'feat: 新增 6.2m 横厅两侧柜+中间围合方案页' },
   { local: 'images/Photorealistic_interior_design_2026-11-15T14-36-28.png', remote: 'images/Photorealistic_interior_design_2026-11-15T14-36-28.png', msg: 'assets: 横厅围合式人视渲染图' },
