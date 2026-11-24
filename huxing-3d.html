@@ -154,11 +154,11 @@ html,body{height:100%;overflow:hidden;background:#120E0A;font-family:"Inter","Ha
 
   <div id="tools">
     <button data-view="overview" class="on">全景鸟瞰</button>
-    <button data-view="living">客厅</button>
+    <button data-view="hengting">大横厅</button>
     <button data-view="dining">餐厅厨房</button>
     <button data-view="master">主卧</button>
     <button data-view="gaming">电竞房</button>
-    <button data-view="second">次卧</button>
+    <button data-view="entry">入户玄关</button>
     <button data-view="bath">卫浴</button>
     <div class="sep"></div>
     <button data-view="top">平面俯视</button>
@@ -1110,13 +1110,15 @@ const ROOMS = [
     }
   },
   {
-    id: 'living', name: '客餐厅', short: '客餐厅',
+    id: 'living', name: '大横厅（客厅 + 多功能室）', short: '横厅',
     x0: 2.45, z0: 2.25, w: 7.10, d: 5.20,
-    floor: 'wood', area: 24.3,
-    /* 一个连通空间，由多块地面拼成：餐厅 / 客厅 / 玄关落尘区 / 过厅 */
+    floor: 'wood', area: 32.7,
+    /* 一个连通空间：餐厅 / 玄关落尘区 / 过厅 / 打通后的横厅 */
     parts: [
       [5.15, 2.25, 2.20, 1.95, 'wood'],
       [6.85, 4.45, 2.70, 3.00, 'wood'],
+      [3.95, 4.45, 2.70, 3.00, 'wood'],
+      [6.70, 4.45, 0.15, 3.00, 'wood'],
       [7.55, 2.60, 2.00, 1.60, 'terracotta'],
       [2.45, 3.15, 2.50, 1.20, 'wood'],
       [5.15, 4.20, 4.40, 0.25, 'wood'],
@@ -1125,43 +1127,23 @@ const ROOMS = [
       [7.55, 2.30, 2.00, 0.30, 'wood']
     ],
     note: {
-      title: '客餐厅 \u00b7 一张桌子定下整个家',
-      dim: '图纸 24.31\u33a1 \uff5c 客厅净 2.70\u00d73.00m\uff5c 视距 2.45m \uff5c 餐厅净 2.20\u00d71.95m \uff5c 玄关净 2.00\u00d71.60m \uff5c 过厅净宽 1.20m',
-      mood: '\u5ba2\u5385\u3001\u9910\u5385\u3001\u7384\u5173\u3001\u8fc7\u5385\u5728\u56fe\u7eb8\u4e0a\u662f\u4e00\u4e2a\u8fde\u901a\u7684 24.31\u33a1\uff0c\u4e2d\u95f4\u6ca1\u6709\u4e00\u9053\u5899\u3002\u5165\u6237\u53ea\u7559\u4e00\u5757\u9676\u571f\u7816\u843d\u5c18\u533a\u628a\u6ce5\u5df4\u6321\u5728\u6728\u5730\u677f\u5916\uff0c\u5176\u4f59\u5168\u94fa\u80e1\u6843\u6728\u3001\u65e0\u95e8\u69db\u77f3\u3001\u65e0\u5206\u533a\u7ebf\uff0c\u626b\u5730\u673a\u5668\u4eba\u4e00\u8def\u76f4\u884c\u4e0d\u51cf\u901f\u3002\u5ba2\u5385\u53ea\u653e\u4e09\u6837\u4e1c\u897f\uff1a\u7126\u7cd6\u76ae\u9769\u4e09\u4eba\u6c99\u53d1\u3001\u4f4e\u77ee\u80e1\u6843\u6728\u8336\u51e0\u3001\u4e00\u76cf\u9ec4\u94dc\u843d\u5730\u706f\uff1b\u6ca1\u6709\u7535\u89c6\u67dc\uff0c\u7535\u89c6\u76f4\u63a5\u6302\u5899\uff0c\u4e0b\u65b9\u7559\u7a7a\u7ed9\u626b\u5730\u673a\u3002\u56db\u4eba\u5403\u996d\u7528\u692d\u5706\u684c\u800c\u4e0d\u662f\u65b9\u684c\uff1a\u6ca1\u6709\u76f4\u89d2\uff0c\u8d70\u9053\u987a\u6ed1\uff0c\u5c0f\u5b69\u8dd1\u52a8\u4e0d\u6613\u78d5\u78b0\u3002',
-      why: '\u89c6\u8ddd\u53ea\u6709 2.45m\uff0c\u7535\u89c6\u6700\u5927 65 \u5bf8\uff0c\u518d\u5927\u5c31\u8981\u4ef0\u5934\u3002\u6c99\u53d1\u9760\u4e1c\u5899\u800c\u4e0d\u7f6e\u4e2d\uff0c\u662f\u4e3a\u4e86\u8ba9\u5357\u5411\u843d\u5730\u7a97\u7684\u5149\u94fa\u6ee1\u6574\u7247\u5730\u9762\u2014\u2014\u4e2d\u53e4\u98ce\u7684\u6838\u5fc3\u4e0d\u662f\u5bb6\u5177\uff0c\u662f\u5149\u3002\u9910\u684c\u79bb\u5899 0.85m\uff0c\u591f\u4e00\u4e2a\u6210\u5e74\u4eba\u4fa7\u8eab\u901a\u8fc7\uff0c\u4e0d\u4e3a\u62c9\u6905\u5b50\u7559\u5938\u5f20\u7684 1.2m\u3002\u8fc7\u5385\u51c0\u5bbd\u5fc5\u987b 1.20m\uff0c\u4f4e\u4e8e 1.10m \u4e24\u4eba\u8fce\u9762\u8981\u4fa7\u8eab\uff0c\u5bb6\u6709\u8001\u4eba\u65f6\u662f\u7edb\u5012\u9ad8\u53d1\u533a\u3002\u7384\u5173\u4e0d\u505a\u72ec\u7acb 800 \u5e93\uff1a98\u33a1 \u91cc 2 \u5e73\u65b9\u7c73\u7b49\u4e8e\u5403\u6389\u5ba2\u9910\u5385 8% \u9762\u79ef\uff0c\u4e00\u7ec4 1.40m \u901a\u9876\u67dc\u5c31\u591f\uff1b\u978b\u67dc\u5e95\u4e0d\u505a\u63a8\u62c9\u677f\uff0c\u76f4\u63a5\u60ac\u7a7a 18cm\u3002',
+      title: '\u5927\u6a2a\u5385 \u00b7 \u5ba2\u5385\u4e0e\u591a\u529f\u80fd\u5ba4\u6253\u901a',
+      dim: '\u6a2a\u5385\u51c0\u5bbd 5.60m\u00d7\u8fdb\u6df1 3.00m\uff5c\u6253\u901a\u540e\u5ba2\u9910\u5385\u5408\u8ba1 32.7\u33a1\uff5c\u56fe\u7eb8\u53e3\u5f84\u6a2a\u5385\u9762\u5bbd\u7ea6 6.2m',
+      mood: '\u8fd9\u662f\u6574\u4e2a\u65b9\u6848\u91cc\u6700\u5927\u7684\u4e00\u4e2a\u52a8\u4f5c\uff1a\u628a\u5ba2\u5385\u548c\u7d27\u6328\u7684\u591a\u529f\u80fd\u5ba4\u4e4b\u95f4\u90a3\u9053\u8f7b\u9694\u5899\u62c6\u4e86\uff0c\u4e24\u95f4\u5e76\u6210\u4e00\u4e2a\u4e1c\u897f\u5411\u7684\u5927\u6a2a\u5385\u3002\u56fe\u7eb8\u4e0a\u8fd9\u9762\u5899\u662f\u8f7b\u8d28\u9694\u5899\uff0c\u800c\u4e3b\u5367\u4e0e\u591a\u529f\u80fd\u5ba4\u4e4b\u95f4\u90a3\u9762\u662f\u5b9e\u5fc3\u526a\u529b\u5899\u2014\u2014\u6240\u4ee5\u80fd\u52a8\u7684\u53ea\u6709\u5ba2\u5385\u8fd9\u4e00\u4fa7\u3002\u6a2a\u5385\u597d\u5728\u5357\u5411\u9762\u5bbd\u591f\uff1a\u4e24\u95f4\u5357\u5899\u4e0a\u7684\u7a97\u8fde\u6210\u4e00\u6761\u5149\u5e26\uff0c\u4e0b\u5348\u80fd\u4e00\u76f4\u626b\u5230\u9910\u684c\u90a3\u8fb9\u3002',
+      why: '\u4e3a\u4ec0\u4e48\u662f\u6a2a\u5385\u800c\u4e0d\u662f\u7ad6\u5385\uff1a\u8fd9\u5957\u6237\u578b\u5357\u5411\u9762\u5bbd\u672c\u6765\u5c31\u591f\uff0c\u4f46\u5355\u62ff\u4e00\u95f4\u5ba2\u5385\u505a 2.7m \u7684\u7a84\u9762\u5bbd\uff0c\u6c99\u53d1\u4e00\u653e\u5c31\u6ca1\u4e86\u3002\u6253\u901a\u540e 5.6m \u8fde\u7eed\u9762\u5bbd\uff0c\u6c99\u53d1\u53ef\u4ee5\u6a2a\u7740\u6446\uff0c\u5ba2\u5385\u533a\u4e0e\u4e66\u684c/\u8336\u684c\u533a\u5e76\u5217\uff0c\u4e00\u90e8\u5206\u4e0d\u5f71\u54cd\u53e6\u4e00\u90e8\u5206\u3002\u62c6\u5899\u524d\u5fc5\u987b\u505a\u4e09\u4ef6\u4e8b\uff1a\u67e5\u7ed3\u6784\u56fe\u786e\u8ba4\u8fd9\u9762\u5899\u4e0d\u627f\u91cd\uff1b\u95ee\u7269\u4e1a\u62c6\u6539\u62a5\u5907\u6d41\u7a0b\uff1b\u62c6\u5b8c\u91cd\u65b0\u505a\u5730\u9762\u627e\u5e73\uff0c\u56e0\u4e3a\u4e24\u95f4\u539f\u672c\u5404\u81ea\u627e\u5761\u3002',
       colors: [['\u7126\u7cd6\u76ae\u9769', UIColor.caramel], ['\u80e1\u6843\u6728', UIColor.walnut], ['\u9676\u571f\u7ea2', UIColor.terracotta], ['\u6a44\u6984\u7eff', UIColor.olive], ['\u85e4\u7f16\u539f\u8272', '#C9A76B'], ['\u5976\u6cb9\u767d', UIColor.cream]],
       items: [
         ['\u7126\u7cd6\u76ae\u9769\u4e09\u4eba\u6c99\u53d1 2.10m', '1 \u5f20'],
         ['\u80e1\u6843\u6728\u8336\u51e0 1.10\u00d70.60m\uff08\u79bb\u5730 12cm\uff09', '1 \u5f20'],
         ['65\u2033 \u6302\u5899\u7535\u89c6\uff08\u65e0\u7535\u89c6\u67dc\uff09', '1 \u53f0'],
-        ['\u80e1\u6843\u6728\u692d\u5706\u9910\u684c 1.40\u00d70.90m', '1 \u5f20'],
-        ['\u85e4\u7f16\u9910\u6905\uff08\u80e1\u6843\u6728\u6846 2 / \u7eaf\u85e4 2\uff09', '4 \u628a'],
+        ['\u6a2a\u5385\u897f\u6bb5\u957f\u6761\u5b9e\u6728\u684c 1.80\u00d70.80m', '1 \u5f20'],
+        ['\u817f\u817e\u7f16\u4f11\u95f2\u6905', '2 \u628a'],
+        ['\u80e1\u6843\u6728\u692d\u5706\u9910\u684c 1.40\u00d70.90m + \u85e4\u7f16\u9910\u6905 4 \u628a', '1 \u5957'],
         ['\u9910\u8fb9\u67dc\uff08\u5c01\u95ed\u5e73\u677f\u95e8\uff09', '1.20m'],
         ['\u901a\u9876\u7384\u5173\u67dc + \u60ac\u7a7a 18cm', '1.40m'],
         ['\u9676\u571f\u7816\u843d\u5c18\u533a\u5730\u9762', '3.2\u33a1'],
-        ['\u9ec4\u94dc\u540a\u706f\u3001\u843d\u5730\u706f\u3001\u58c1\u706f', '\u5404 1'],
         ['\u77ed\u7ed2\u5730\u6bef 2.00\u00d71.40m', '1 \u5f20'],
         ['\u5357\u5411\u843d\u5730\u7a97 + \u4e9a\u9ebb\u5e03', '2.70m']
-      ]
-    }
-  },
-  {
-    id: 'second', name: '次卧', short: '次卧',
-    x0: 3.95, z0: 4.45, w: 2.70, d: 3.00,
-    floor: 'wood', area: 8.4,
-    note: {
-      title: '次卧 \u00b7 \u4e00\u623f\u4e24\u7528',
-      dim: '\u51c0\u5c3a\u5bf8 2.70 \u00d7 3.00m \uff5c \u5e8a 1.50\u00d72.00m \uff5c \u5357\u5411\u7a97 1.50m',
-      mood: '\u5e73\u65f6\u662f\u5ba2\u623f\u517c\u4e66\u623f\uff0c\u672a\u6765\u662f\u513f\u7ae5\u623f\u3002\u6240\u4ee5\u5e8a\u9009 1.50m \u800c\u4e0d\u662f 1.80m\u2014\u2014\u591a\u51fa\u6765\u7684 30cm \u7528\u6765\u653e\u4e00\u5f20 1.20m \u7684\u4e66\u684c\uff0c\u4e24\u9762\u90fd\u80fd\u7528\u3002',
-      why: '\u5e8a\u505a\u79bb\u5730 12cm \u7684\u9ad8\u811a\u6b3e\u800c\u4e0d\u662f\u69bb\u69bb\u7c73\uff1a\u69bb\u69bb\u7c73\u5e95\u90e8\u5f7b\u5e95\u5c01\u6b7b\uff0c\u4e00\u65e6\u53d7\u6f6e\u53d1\u9709\u53ea\u80fd\u6574\u5757\u62c6\u6389\u3002\u9ad8\u811a\u5e8a\u4e0b\u80fd\u8fdb\u626b\u5730\u673a\uff0c\u4e5f\u80fd\u585e\u4e24\u4e2a\u6536\u7eb3\u7bb1\u3002\u7a97\u5e18\u62ac\u9ad8\u5230\u79bb\u5730 10cm\uff0c\u4e0d\u6321\u626b\u5730\u673a\u89c6\u7ebf\u3002',
-      colors: [['\u80e1\u6843\u6728', UIColor.walnut], ['\u5976\u6cb9\u767d', UIColor.cream], ['\u6a44\u6984\u7eff', UIColor.olive], ['\u4e9a\u9ebb', UIColor.linen]],
-      items: [
-        ['\u80e1\u6843\u6728\u9ad8\u811a\u5e8a 1.50\u00d72.00m\uff08\u79bb\u5730 12cm\uff09', '1 \u5f20'],
-        ['\u80e1\u6843\u6728\u4e66\u684c 1.20\u00d70.55m', '1 \u5f20'],
-        ['\u5c01\u95ed\u5f0f\u8863\u67dc 1.80m', '1 \u7ec4'],
-        ['\u4e9a\u9ebb\u7a97\u5e18\uff08\u79bb\u5730 10cm\uff09', '1 \u5957'],
-        ['\u5e8a\u5934\u58c1\u706f\uff08\u9ec4\u94dc\uff09', '1 \u76cf'],
-        ['\u5357\u5411\u5e73\u5f00\u7a97', '1.50m']
       ]
     }
   },
@@ -1194,8 +1176,8 @@ const OVERALL = {
   meta: '建面 98.0㎡ · 套内约 81.4㎡ · 层高 2.80m · 南向三面采光',
   notes: [
     {
-      h: '空间骨架 · 8 个空间',
-      p: '三房两厅两卫，南向 9.7m 面宽，按图纸是 8 个空间：主卧套间（衣帽间在套内）/ 次卧 / 电竞房 / 客餐厅 / 开放厨房 / 主卫 / 客卫 / 南向阳台。北侧一排是"服务区"——主卫、电竞房、客卫、厨房；南侧一排是"生活区"——主卧、次卧、客厅，全部朝南。中间的客餐厅（玄关与过厅都在这一块里）把两条带子连起来，不加隔墙。'
+      h: '空间骨架 · 7 个空间（已打通横厅）',
+      p: '南向 9.7m 面宽。按图纸原本是 8 个空间（三房两厅两卫），这次把客厅与紧挨着的多功能室之间那道轻质隔墙拆掉，合并成一个 5.6m 净宽的大横厅——所以现在是 7 个：主卧套间（衣帽间在套内）/ 电竞房 / 大横厅 / 开放厨房 / 主卫 / 客卫 / 南向阳台。北侧一排是"服务区"——主卫、电竞房、客卫、厨房；南侧一排是"生活区"——主卧、横厅，全部朝南。中间由餐厅与玄关（都在横厅这一块里）把两条带子连起来。注意：图纸上 主卧与多功能室 之间是实心剪力墙，能拆的只有客厅这一侧的轻隔墙。'
     },
     {
       h: '光的三层设计',
@@ -1217,7 +1199,7 @@ const OVERALL = {
   stats: [
     ['建筑面积', '98.0㎡'], ['套内面积', '81.4㎡'],
     ['南北进深', '7.6m'], ['东西面宽', '9.7m'],
-    ['阳台面积', '7.0㎡'], ['层高', '2.80m']
+    ['阳台面积', '7.0㎡'], ['横厅净宽', '5.6m'], ['层高', '2.80m']
   ]
 };
 
@@ -1233,7 +1215,7 @@ const PART_LIST = [
   ['双屏电竞桌', '1 张', UIColor.walnut],
   ['U 型全挂衣柜', '3 面', UIColor.walnut],
   ['悬浮双人床 1.8m', '1 张', UIColor.linen],
-  ['高脚床 1.5m（次卧）', '1 张', UIColor.linen],
+  ['横厅长条实木桌 1.8m', '1 张', UIColor.walnut],
   ['亚麻落地窗帘', '8.6m', UIColor.linen],
   ['黄铜灯具（吊灯+壁灯）', '7 盏', UIColor.brass],
   ['橄榄绿单人椅', '1 把', UIColor.olive],
@@ -1473,7 +1455,7 @@ function buildShell() {
   // 东外墙：含入户门洞
   makeWall(W, 0, W, D, {
     h: H, t: TO, mat: M.wall,
-    openings: [{ at: 3.10, w: 1.00, y0: 0, y1: 2.15 }]
+    openings: [{ at: 2.15, w: 1.05, y0: 0, y1: 2.15 }]
   });
 
   /* ---- 内墙 ---- */
@@ -1525,8 +1507,8 @@ function buildShell() {
     openings: [{ at: 0.60, w: 1.35, y0: 0, y1: 2.10 }]
   });
 
-  // 次卧 东墙
-  makeWall(6.70, 4.40, 6.70, D, { t: T_IN, mat: M.wall });
+  /* 客厅与多功能室之间的轻质隔墙已拆除 —— 打通成大横厅
+     （图纸上 主卧/多功能室 之间是实心剪力墙，这面是轻隔墙，可拆） */
   // 次卧 北墙（带门）
   makeWall(3.80, 4.40, 6.70, 4.40, {
     t: T_IN, mat: M.wall,
@@ -2834,94 +2816,78 @@ function buildGaming() {
 
 /* ---------- 次卧 ---------- */
 function buildSecond() {
+  /* 原多功能室已与客厅打通成大横厅，这里只放横厅西段的家具 */
   const g = new THREE.Group();
 
-  /* 高脚床 1.50 × 2.00（离地 12cm） */
-  const bed = new THREE.Group();
-  const bw = 1.50, bl = 2.00;
-  // 四条高脚
+  /* 长条实木桌 1.80 × 0.80：孩子写作业 / 待客喝茶 / 临时办公 */
+  const table = new THREE.Group();
+  table.add(place(box(1.80, 0.045, 0.80, M.woodLight), 0, 0.735, 0));
+  table.add(place(box(1.72, 0.05, 0.72, M.wood), 0, 0.695, 0));
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
-    bed.add(place(cyl(0.030, 0.036, 0.12, M.woodDark, 10), sx * (bw / 2 - 0.09), 0.06, sz * (bl / 2 - 0.09)));
+    table.add(place(box(0.055, 0.67, 0.055, M.woodDark), sx * 0.80, 0.335, sz * 0.31));
   });
-  // 床架
-  bed.add(place(box(bw, 0.18, bl, M.wood), 0, 0.21, 0));
-  // 床垫
-  bed.add(place(box(bw - 0.05, 0.20, bl - 0.06, M.linenWhite), 0, 0.40, 0));
-  // 被子
-  bed.add(place(box(bw - 0.02, 0.12, bl * 0.66, M.linenOlive), 0, 0.52, 0.24));
-  bed.add(place(box(bw - 0.02, 0.05, 0.18, M.linenWhite), 0, 0.58, -0.38));
-  // 枕头
-  [[-0.36], [0.36]].forEach(([px]) => {
-    const p = box(0.56, 0.12, 0.34, M.linenWhite);
-    p.rotation.x = -0.1;
-    bed.add(place(p, px, 0.56, -0.60));
-  });
-  // 床头板
-  bed.add(place(box(bw - 0.04, 0.50, 0.055, M.wood), 0, 0.62, -bl / 2 + 0.02));
-
-  bed.position.set(4.98, 0, 6.05);
-  bed.rotation.y = -Math.PI / 2;
-  regPick(bed, {
-    name: '胡桃木高脚床 1.50m',
-    sub: '1.50 × 2.00m · 床下净空 12cm',
-    desc: '选 1.50m 不选 1.80m：多出来的 30cm 刚好放下一张 1.20m 书桌。做高脚款而不是榻榻米——榻榻米底部彻底封死，一旦受潮发霉只能整块拆掉；高脚床下能进扫地机，也能塞两个收纳箱。'
-  });
-  g.add(bed);
-
-  /* 书桌 1.20 × 0.55 */
-  const desk = new THREE.Group();
-  desk.add(place(box(1.20, 0.04, 0.55, M.woodLight), 0, 0.74, 0));
-  [[-1, 1], [1, 1]].forEach(([sx, sz]) => {
-    desk.add(place(cyl(0.016, 0.020, 0.72, M.brassDark, 8), sx * 0.52, 0.36, sz * 0.20));
-  });
-  // 桌面小灯 + 书
-  desk.add(place(cyl(0.05, 0.06, 0.02, M.brass, 12), -0.42, 0.76, -0.12));
-  desk.add(place(cyl(0.010, 0.010, 0.26, M.brass, 8), -0.42, 0.90, -0.12));
+  /* 桌面：黄铜小台灯 + 陶器 */
+  table.add(place(cyl(0.062, 0.072, 0.018, M.brass, 16), -0.62, 0.767, 0.02));
+  table.add(place(cyl(0.009, 0.009, 0.26, M.brass, 8), -0.62, 0.90, 0.02));
   const shade = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.05, 0.085, 0.10, 16, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0xC9A227, roughness: 0.3, metalness: 0.9, side: THREE.DoubleSide })
+    new THREE.CylinderGeometry(0.045, 0.082, 0.10, 16, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xC9A227, roughness: 0.32, metalness: 0.85, side: THREE.DoubleSide })
   );
-  desk.add(place(shade, -0.42, 1.03, -0.12));
-  desk.add(makeBookRow(0.24, 0.032, 0.17, 0.22, 0.776, 0.02, 0.08));
-  desk.position.set(6.28, 0, 6.60);
-  desk.rotation.y = -Math.PI / 2;
-  regPick(desk, {
-    name: '胡桃木书桌',
-    sub: '1.20 × 0.55m · 台面高 0.76m',
-    desc: '两面都能用：面向窗可以看院子，面向墙可以专注。桌腿做黄铜锥形，细腿在 8.4㎡ 的小房间显得不压抑。'
+  table.add(place(shade, -0.62, 1.03, 0.02));
+  table.add(place(cyl(0.075, 0.045, 0.16, M.terracotta, 20), 0.58, 0.838, -0.10));
+  table.position.set(5.30, 0, 6.62);
+  regPick(table, {
+    name: '横厅西段 · 长条实木桌 1.80m',
+    sub: '1.80 × 0.80m · 台面高 0.76m',
+    desc: '打通之后这块 2.7×3.0m 不用再当卧室，改成横厅的第二功能区：孩子写作业、来客喝茶、临时摊开图纸都在这儿。桌子长 1.80m，两端各坐一人不打架。'
   });
-  g.add(desk);
+  g.add(table);
 
-  /* 封闭式衣柜 1.80m */
-  const wardrobe = new THREE.Group();
-  const wh = 2.35, wd = 0.58;
-  wardrobe.add(place(box(1.80, wh, wd, M.wood), 0, wh / 2, 0));
-  wardrobe.add(place(box(1.78, wh - 0.08, 0.022, M.woodLight), 0, wh / 2, wd / 2 + 0.012));
-  // 两扇门分缝
-  wardrobe.add(place(box(0.010, wh - 0.12, 0.006, M.woodDark), 0, wh / 2, wd / 2 + 0.026));
-  [-0.44, 0.44].forEach(px => {
-    const h = cyl(0.007, 0.007, 0.34, M.brass, 8);
-    wardrobe.add(place(h, px, 1.10, wd / 2 + 0.034));
+  /* 两把藤编休闲椅 */
+  [-0.62, 0.62].forEach((ox, i2) => {
+    const ch = new THREE.Group();
+    ch.add(place(box(0.52, 0.06, 0.48, M.rattan), 0, 0.42, 0));
+    ch.add(place(box(0.52, 0.52, 0.055, M.rattan), 0, 0.68, -0.21));
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+      ch.add(place(cyl(0.015, 0.018, 0.42, M.woodDark, 8), sx * 0.22, 0.21, sz * 0.19));
+    });
+    ch.position.set(5.30 + ox, 0, 5.86);
+    ch.rotation.y = i2 === 0 ? 0.10 : -0.10;
+    ch.rotation.y += Math.PI;
+    regPick(ch, {
+      name: '藤编休闲椅',
+      sub: '0.52 宽 · 座高 0.45m',
+      desc: '两把不成套的藤编椅放在长桌北侧，面向南窗。藤编因为透气、轻，随时能搬动，比布艺更适合横厅这种多功能场景。'
+    });
+    g.add(ch);
   });
-  wardrobe.add(place(box(1.74, 0.09, wd - 0.06, M.woodDark), 0, 0.045, -0.03));
-  wardrobe.position.set(5.20, 0, 4.75);
-  wardrobe.rotation.y = Math.PI;
-  regPick(wardrobe, {
-    name: '封闭式衣柜 1.80m',
-    sub: '全挂 + 平板封闭门',
-    desc: '同样是平板封闭门，没有玻璃也没有开放格。次卧以后可能住小孩，玻璃门在儿童房里是高风险品。'
+
+  /* 北墙矮书架 1.00 × 0.34（压到 1.10m 高，不挡横厅视线） */
+  const shelf = new THREE.Group();
+  shelf.add(place(box(1.00, 0.035, 0.34, M.woodLight), 0, 1.10, 0));
+  shelf.add(place(box(1.00, 0.035, 0.34, M.woodLight), 0, 0.55, 0));
+  [-0.48, 0.48].forEach(px => {
+    shelf.add(place(box(0.035, 1.12, 0.34, M.wood), px, 0.56, 0));
   });
-  g.add(wardrobe);
+  shelf.add(place(box(0.95, 0.035, 0.32, M.woodDark), 0, 0.02, 0));
+  /* 书脊 */
+  for (let k = 0; k < 11; k++) {
+    const bh = 0.16 + (k % 4) * 0.028;
+    shelf.add(place(box(0.030, bh, 0.20 + (k % 3) * 0.02,
+      [M.wood, M.leather, M.linenOlive, M.terracotta][k % 4]), -0.42 + k * 0.078, 0.575 + bh / 2, 0));
+  }
+  shelf.position.set(6.10, 0, 4.62);
+  regPick(shelf, {
+    name: '北墙矮书架 1.00m',
+    sub: '高 1.10m · 深 0.34m',
+    desc: '刻意只做到 1.10m 高：横厅最怕中间立一排通顶柜，把好不容易打通的面宽又切成两半。矮柜让视线上方通透。'
+  });
+  g.add(shelf);
 
-  /* 黄铜壁灯 + 窗帘 已在外层 */
-  const wl = makeWallLamp(3.98, 1.52, 5.20, Math.PI / 2);
-  g.add(wl);
-
-  const pl = makePlant(6.35, 7.10, 0.9, 1);
-  g.add(pl);
-
-  const art = makeArt(0.46, 0.58, M.paintC, 5.20, 1.72, 4.72, Math.PI);
-  g.add(art);
+  /* 绿植 + 壁灯 */
+  g.add(makePlant(4.30, 7.05, 1.0, 0));
+  g.add(makePlant(6.42, 4.72, 0.72, 2));
+  g.add(makeWallLamp(3.98, 1.58, 6.30, Math.PI / 2));
 
   scene.add(g);
 }
@@ -3170,7 +3136,7 @@ function buildEntry() {
     color: 0xFFE8C0, emissive: 0xFFD9A0, emissiveIntensity: 1.6
   })), 0.02, 1.44, 0));
 
-  cab.position.set(9.34, 0, 3.30);
+  cab.position.set(9.34, 0, 4.15);
   cab.rotation.y = -Math.PI / 2;
   regPick(cab, {
     name: '通顶玄关柜 1.40m',
@@ -3185,7 +3151,7 @@ function buildEntry() {
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     bench.add(place(cyl(0.014, 0.018, 0.39, M.brassDark, 8), sx * 0.28, 0.195, sz * 0.12));
   });
-  bench.position.set(8.05, 0, 2.95);
+  bench.position.set(8.05, 0, 3.62);
   regPick(bench, {
     name: '换鞋凳（焦糖皮革）',
     sub: '0.70 × 0.34m · 座高 0.45m',
@@ -3434,8 +3400,14 @@ const VIEWS = {
 /* 房间视角：由 ROOMS 数据自动计算，机位抬到墙顶以上俯瞰，
    永远不会卡在墙体里，也不受房间朝向影响 */
 const VIEW_ROOM = {
-  living: 'living', dining: 'dining', master: 'master',
-  gaming: 'gaming', second: 'second', bath: 'bathM'
+  living: 'living', dining: 'living', master: 'master',
+  gaming: 'gaming', bath: 'bathM', hengting: 'living'
+};
+
+/* 特殊机位：横厅全景（横跨打通后的两间）与入户视角 */
+const VIEW_FIXED = {
+  entry:    { pos: [14.20, 3.35, 1.55], tgt: [8.60, 1.05, 3.45] },
+  dining:   { pos: [9.10, 3.85, 6.30], tgt: [6.20, 0.90, 3.10] }
 };
 
 function roomView(r, extra = 1) {
@@ -3453,6 +3425,7 @@ function roomView(r, extra = 1) {
 
 function viewOf(key) {
   if (VIEWS[key]) return VIEWS[key];
+  if (VIEW_FIXED[key]) return VIEW_FIXED[key];
   const rid = VIEW_ROOM[key];
   if (!rid) return null;
   const r = ROOMS.find(x => x.id === rid);
@@ -3658,7 +3631,7 @@ const PART_ROOM = {
   '双屏电竞桌': 'gaming',
   'U 型全挂衣柜': 'cloak',
   '悬浮双人床 1.8m': 'master',
-  '高脚床 1.5m（次卧）': 'second',
+  '横厅长条实木桌 1.8m': 'living',
   '亚麻落地窗帘': 'living',
   '黄铜灯具（吊灯+壁灯）': 'living',
   '橄榄绿单人椅': 'living',
