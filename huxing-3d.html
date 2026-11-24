@@ -1138,7 +1138,8 @@ const ROOMS = [
       [7.35, 2.17, 0.30, 2.00, 'wood'],
       [2.37, 3.12, 1.55, 1.05, 'wood'],
       [7.58, 1.95, 1.97, 2.52, 'wood'],
-      [3.92, 4.17, 5.63, 3.28, 'wood']
+      [3.92, 4.17, 5.63, 3.43, 'wood'],
+      [3.55, 7.45, 0.37, 0.15, 'wood']
     ],
     note: {
       title: '\u5927\u6a2a\u5385 \u00b7 \u5ba2\u5385 / \u591a\u529f\u80fd\u5ba4 / \u9910\u5385 \u4e09\u5408\u4e00',
@@ -1157,7 +1158,7 @@ const ROOMS = [
         ['\u901a\u9876\u7384\u5173\u67dc + \u60ac\u7a7a 18cm', '1.40m'],
         ['\u9676\u571f\u7816\u843d\u5c18\u533a\u5730\u9762', '3.2\u33a1'],
         ['\u77ed\u7ed2\u5730\u6bef 2.00\u00d71.40m', '1 \u5f20'],
-        ['\u5357\u5411\u843d\u5730\u7a97 + \u4e9a\u9ebb\u5e03', '2.70m']
+        ['\u4e0e\u9633\u53f0\u6574\u5e45\u6253\u901a\uff0c\u65e0\u63a8\u62c9\u95e8 / \u65e0\u7a97\u4e0b\u5899', '5.90m']
       ]
     }
   },
@@ -1166,10 +1167,10 @@ const ROOMS = [
     x0: 3.55, z0: 7.60, w: 5.90, d: 1.18,
     floor: 'terrazzo', area: 7.0,
     note: {
-      title: '阳台 · 家政与休憩共用',
-      dim: '净尺寸 5.90 × 1.18m ｜ 落地窗全高 2.40m',
-      mood: '5.9 米长的阳台不做柜子堵满，只在家政区（靠东 1.8m）做通顶柜放置洗烘套装、清洁工具与扫地机基站，剩下 4 米全部留给光和植物。',
-      why: '洗烘套装叠放后总高约 1.75m，上方留 40cm 储物；扫地机基站必须在水电阶段预留给排水与电源，放在这里是因为离所有房间都近，且不占客厅墙面。地面水磨石，防水做 1.5m 高。',
+      title: '阳台 · 与横厅连成一片，外围整幅落地窗',
+      dim: '净尺寸 5.90 × 1.18m ｜ 与横厅之间不设墙 / 无推拉门 ｜ 外围整幅落地窗净高 2.56m',
+      mood: '阳台与横厅之间整幅打通——不装推拉门、不留窗下墙，室内木地板与阳台水磨石平接，走到阳台中间不用跨任何门槛。5.9 米长的阳台不做柜子堵满，只在家政区（靠东 1.8m）做通顶柜放置洗烘套装、清洁工具与扫地机基站，剩下 4 米全部留给光和植物。',
+      why: '为什么敢不做推拉门：南向的光是垂直落下来的，中间挡一道门，横厅只能拿到一半采光。打通之后整面玻璃从地面做到 2.56m 净高，只留 50mm 底槽与五等分竖梃。代价是阳台必须按室内标准做：断桥铝 + 中空 Low-E 玻璃、阳台内保温、地面防水满做并往室内反上 300mm，否则冬天冷桥、梅雨天返潮。洗烘套装叠放后总高约 1.75m，上方留 40cm 储物；扫地机基站必须在水电阶段预留给排水与电源。地面水磨石，防水做 1.5m 高。',
       colors: [['水磨石', '#EFE6D8'], ['奶油白', UIColor.cream], ['橄榄绿', UIColor.olive], ['胡桃木', UIColor.walnut]],
       items: [
         ['水磨石地面 + 1.5m 防水', '7.0㎡'],
@@ -1178,7 +1179,8 @@ const ROOMS = [
         ['家政工具柜', '1 组'],
         ['胡桃木休闲椅 + 小几', '1 套'],
         ['陶土花盆 + 绿植', '4 盆'],
-        ['南向落地窗 + 亚麻窗帘', '5.90m']
+        ['整幅落地窗（断桥铝 + 中空 Low-E，净高 2.56m）', '5.90m'],
+        ['亚麻长帘（三片 · 贴顶窗帘盒）', '5.90m']
       ]
     }
   }
@@ -1192,6 +1194,10 @@ const OVERALL = {
     {
       h: '空间骨架 · 8 个空间（北向入户 + 大横厅三合一）',
       p: '入户在北侧——正对着南面的大阳台，进门一路往南走到底就是采光面。厨房在图纸上向北突出约 1.4m，成为北侧一个独立的小体量，入户门就开在它西侧那一段北墙上，进门右手厨房、左手鞋柜。按图纸原本是 8 个空间（三房两厅两卫），这次把客厅·多功能室·餐厅之间的两道轻质隔墙一起拆掉（东西向、南北向各一道），三间合并成一个东西 5.6m、南北 5.28m 的大横厅，从入户一路到阳台中间没有隔断——所以现在还是 8 个：主卧套间（衣帽间在套内）/ 电竞房 / 大横厅 / 开放厨房 / 玄关 / 主卫 / 客卫 / 南向阳台。北侧一排是"服务区"——主卫、电竞房、客卫、玄关、厨房；南侧一排是"生活区"——主卧、横厅，全部朝南。中间由餐厅把两条带子连起来。注意：图纸上 主卧与多功能室 之间是实心剪力墙，能拆的只有这两处轻隔墙；拆前查结构图 + 物业报备，拆完要重新做地面找平。'
+    },
+    {
+      h: '南面整幅打通 · 阳台就是横厅的延伸',
+      p: '大横厅与阳台之间没有墙、没有推拉门、没有窗下矮墙——室内木地板与阳台水磨石平接，一眼能看到最外沿那幅落地窗。落地窗净高 2.56m，从地面做到贴顶过梁，只留 50mm 底槽和五等分竖梃，两侧只保留结构短返墙。这样做的前提是阳台必须按「室内」标准做：断桥铝 + 中空 Low-E 玻璃、阳台内保温、地面防水满做并往室内反上 300mm，否则冬天冷桥、梅雨天返潮。原来 2.40m 高的客厅落地窗洞和次卧窗洞都随墙一起去掉了，只剩原来推拉门位置的一道过梁。'
     },
     {
       h: '光的三层设计',
@@ -1464,15 +1470,14 @@ function buildShell() {
   makeWall(7.70, -1.40, 7.70, 0, { h: H, t: TO, mat: M.wall });
   makeWall(9.55, -1.40, 9.55, 0, { h: H, t: TO, mat: M.wall });
 
-  // 南外墙：主卧飘窗 + 次卧窗 + 客厅落地窗
-  makeWall(0, D, W, D, {
+  /* 南外墙只保留主卧那一段（含飘窗）。
+     横厅与阳台之间 x3.60–9.40 整幅打通，不做推拉门、不留窗下墙，
+     阳台外围整幅落地窗——南向的光是垂直下来的，中间挡一道门就白瞎了。 */
+  makeWall(0, D, 3.60, D, {
     h: H, t: TO, mat: M.wall,
-    openings: [
-      { at: 0.55, w: 2.20, y0: 0.45, y1: 2.35 },
-      { at: 4.30, w: 1.70, y0: 0.50, y1: 2.30 },
-      { at: 6.95, w: 2.55, y0: 0.02, y1: 2.40 }
-    ]
+    openings: [{ at: 0.55, w: 2.20, y0: 0.45, y1: 2.35 }]
   });
+  makeWall(9.40, D, W, D, { h: H, t: TO, mat: M.wall });
 
   // 西外墙
   makeWall(0, 0, 0, D, { h: H, t: TO, mat: M.wall });
@@ -1547,41 +1552,45 @@ function buildShell() {
   buildBalconyGlass();
 }
 
-/* ---------- 阳台玻璃栏板 ---------- */
+/* ---------- 阳台：外围整幅落地窗，与横厅之间不做墙 ---------- */
 function buildBalconyGlass() {
   const g = new THREE.Group();
-  const railH = 1.02;
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(5.90, railH, 0.10), M.wall);
-  rail.position.set(6.50, railH / 2, PLAN_D + 1.18);
-  rail.castShadow = true; rail.receiveShadow = true;
-  g.add(rail);
+  const bw = 5.90;                 // 阳台面宽
+  const bd = 1.18;                 // 阳台进深
+  const zOut = PLAN_D + bd;        // 外沿 z = 8.78
+  const cx = 6.50;
+  const gh = 2.56;                 // 玻璃净高（0.05 底槽 → 2.61）
+  const innerW = bw - 0.14;
 
-  [-1, 1].forEach(s => {
-    const w = new THREE.Mesh(new THREE.BoxGeometry(0.10, H_WALL, 1.18), M.wall);
-    w.position.set(6.50 + s * 2.95, H_WALL / 2, PLAN_D + 0.59);
+  /* 两侧短返墙：结构墙，不通光 */
+  [-1, 1].forEach(sd => {
+    const w = new THREE.Mesh(new THREE.BoxGeometry(0.10, H_WALL, bd), M.wall);
+    w.position.set(cx + sd * 2.95, H_WALL / 2, PLAN_D + bd / 2);
     w.castShadow = true; w.receiveShadow = true;
     g.add(w);
   });
 
-  const gb = new THREE.Mesh(new THREE.BoxGeometry(5.62, 1.42, 0.03), M.glass);
-  gb.position.set(6.50, railH + 0.71, PLAN_D + 1.18);
-  g.add(gb);
+  /* 底槽 50mm 铝型材（不做 1.02m 栏板——阳台要能一眼看穿到室外） */
+  g.add(place(box(bw - 0.10, 0.05, 0.10, M.woodDark), cx, 0.025, zOut));
 
-  for (let i = 0; i <= 4; i++) {
-    const mull = new THREE.Mesh(new THREE.BoxGeometry(0.045, 1.42, 0.05), M.woodDark);
-    mull.position.set(6.50 - 2.81 + i * 1.405, railH + 0.71, PLAN_D + 1.18);
-    g.add(mull);
+  /* 整幅落地玻璃 */
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(innerW, gh, 0.024), M.glass);
+  glass.position.set(cx, 0.05 + gh / 2, zOut);
+  g.add(glass);
+
+  /* 竖梃五等分 + 一道腰线（结构感） */
+  for (let i = 0; i <= 5; i++) {
+    g.add(place(box(0.05, gh, 0.06, M.woodDark),
+      cx - innerW / 2 + i * innerW / 5, 0.05 + gh / 2, zOut));
   }
-  const topRail = new THREE.Mesh(new THREE.BoxGeometry(5.62, 0.06, 0.07), M.woodDark);
-  topRail.position.set(6.50, railH + 1.42, PLAN_D + 1.18);
-  g.add(topRail);
+  g.add(place(box(innerW, 0.03, 0.055, M.woodDark), cx, 1.05, zOut));
 
-  /* 阳台顶板：真实构造上有，但会挡住南向落地窗的视线，
-     这里只保留结构反梁的暗示（贴顶细条），主体不封顶 */
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(5.94, 0.12, 0.16), M.creamDark);
-  beam.position.set(6.50, H_WALL - 0.06, PLAN_D + 1.10);
-  beam.receiveShadow = true;
-  g.add(beam);
+  /* 顶档 + 贴顶结构反梁 */
+  g.add(place(box(bw - 0.10, 0.06, 0.08, M.woodDark), cx, 0.05 + gh + 0.03, zOut));
+  g.add(place(box(bw + 0.04, 0.14, 0.18, M.creamDark), cx, H_WALL - 0.07, zOut));
+
+  /* 横厅 ↔ 阳台 之间的过梁：原来推拉门的位置，门已取消只剩过梁 */
+  g.add(place(box(bw + 0.02, 0.18, 0.22, M.creamDark), cx, H_WALL - 0.09, PLAN_D));
 
   scene.add(g);
 }
@@ -1682,17 +1691,8 @@ function makeWindowPanel(w, h, opts = {}) {
 }
 
 function buildWindows() {
-  // 客厅南向落地窗
-  const lw = new THREE.Group();
-  const p1 = makeWindowPanel(2.55, 2.40, { cols: 2 });
-  p1.position.set(8.225, 0.02, PLAN_D);
-  lw.add(p1);
-  scene.add(lw);
-
-  // 次卧南向窗
-  const p2 = makeWindowPanel(1.70, 1.80, { cols: 1 });
-  p2.position.set(5.15, 0.50, PLAN_D);
-  scene.add(p2);
+  /* 南面不再有窗——客厅落地窗与阳台之间的墙已取消，
+     现在整幅玻璃在阳台外沿（见 buildBalconyGlass） */
 
   // 厨房北向窗（在向北突出的体量上）
   const p3 = makeWindowPanel(1.00, 1.25, { cols: 1 });
@@ -1764,28 +1764,13 @@ function makeCurtain(w, h, mat, folds = 7, amp = 0.045) {
 }
 
 function buildCurtains() {
-  // 客厅落地窗帘（两片，两侧收拢）
-  const cl1 = makeCurtain(1.10, 2.52, M.linen, 6);
-  cl1.position.set(7.32, 1.30, PLAN_D - 0.18);
-  scene.add(cl1);
-  const cl2 = makeCurtain(1.10, 2.52, M.linen, 6);
-  cl2.position.set(9.14, 1.30, PLAN_D - 0.18);
-  scene.add(cl2);
-
-  // 窗帘盒
-  const box = new THREE.Mesh(new THREE.BoxGeometry(2.52, 0.14, 0.20), M.creamDark);
-  box.position.set(8.23, 2.58, PLAN_D - 0.20);
-  scene.add(box);
+  /* 原南墙上的落地窗帘已取消——那面墙不存在了，
+     窗帘改挂在阳台外侧落地窗前（见下方三片） */
 
   // 主卧飘窗内侧纱帘
   const cm = makeCurtain(2.10, 2.30, M.linenWhite, 9, 0.03);
   cm.position.set(1.65, 1.35, PLAN_D - 0.16);
   scene.add(cm);
-
-  // 次卧窗帘
-  const cs = makeCurtain(1.60, 2.16, M.linenOlive, 7);
-  cs.position.set(5.15, 1.38, PLAN_D - 0.16);
-  scene.add(cs);
 
   // 电竞房北向纱帘
   const cg = makeCurtain(1.95, 1.90, M.linenWhite, 8, 0.03);
@@ -1793,13 +1778,16 @@ function buildCurtains() {
   cg.rotation.y = Math.PI;
   scene.add(cg);
 
-  // 阳台长帘（两片）
-  const cb1 = makeCurtain(1.30, 2.30, M.linen, 7);
-  cb1.position.set(4.10, 1.30, PLAN_D + 1.06);
-  scene.add(cb1);
-  const cb2 = makeCurtain(1.30, 2.30, M.linen, 7);
-  cb2.position.set(8.90, 1.30, PLAN_D + 1.06);
-  scene.add(cb2);
+  /* 阳台整幅落地窗的长帘（三片，可整幅拉合） */
+  [4.20, 6.50, 8.80].forEach(px => {
+    const cb = makeCurtain(1.32, 2.44, M.linen, 7);
+    cb.position.set(px, 1.28, PLAN_D + 1.04);
+    scene.add(cb);
+  });
+  // 窗帘盒（贴顶，整幅 5.90m）
+  const cbox = new THREE.Mesh(new THREE.BoxGeometry(5.86, 0.13, 0.20), M.creamDark);
+  cbox.position.set(6.50, 2.64, PLAN_D + 1.02);
+  scene.add(cbox);
 }
 
 /* ============================================================
