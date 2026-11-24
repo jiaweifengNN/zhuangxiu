@@ -1008,7 +1008,7 @@ const ROOMS = [
     }
   },
   {
-    id: 'cloak', name: '独立衣帽间', short: '衣帽间',
+    id: 'cloak', name: '衣帽间', short: '衣帽间', minor: true,
     x0: 0.15, z0: 2.05, w: 2.10, d: 1.90,
     floor: 'wood', area: 4.0,
     note: {
@@ -1110,43 +1110,38 @@ const ROOMS = [
     }
   },
   {
-    id: 'dining', name: '餐厅', short: '餐厅',
-    x0: 5.15, z0: 2.25, w: 2.20, d: 1.95,
-    floor: 'wood', area: 4.3,
+    id: 'living', name: '客餐厅', short: '客餐厅',
+    x0: 2.45, z0: 2.25, w: 7.10, d: 5.20,
+    floor: 'wood', area: 24.3,
+    /* 一个连通空间，由多块地面拼成：餐厅 / 客厅 / 玄关落尘区 / 过厅 */
+    parts: [
+      [5.15, 2.25, 2.20, 1.95, 'wood'],
+      [6.85, 4.45, 2.70, 3.00, 'wood'],
+      [7.55, 2.60, 2.00, 1.60, 'terracotta'],
+      [2.45, 3.15, 2.50, 1.20, 'wood'],
+      [5.15, 4.20, 4.40, 0.25, 'wood'],
+      [4.95, 3.15, 0.20, 1.20, 'wood'],
+      [7.35, 2.60, 0.20, 1.60, 'wood'],
+      [7.55, 2.30, 2.00, 0.30, 'wood']
+    ],
     note: {
-      title: '餐厅 · 一张椭圆桌的理由',
-      dim: '净尺寸 2.20 × 1.95m ｜ 椭圆餐桌 1.40 × 0.90m ｜ 四周净距 ≥0.75m',
-      mood: '四个人吃饭，方桌会撞膝盖、长桌会浪费两端。椭圆桌是最好的中间解：没有直角，走道顺滑，小孩跑动不易磕碰。四把藤编椅不配套，两把胡桃木框、两把纯藤——家里不需要像样板间。',
-      why: '桌下净高做到 0.72m、椅面 0.45m，是久坐不累的黄金配比。桌子离墙 0.85m，刚好够一个成年人侧身通过，也不用为了拉椅子留出夸张的 1.2m。',
-      colors: [['胡桃木', UIColor.walnut], ['藤编原色', '#C9A76B'], ['奶油白', UIColor.cream], ['橄榄绿', UIColor.olive]],
+      title: '客餐厅 \u00b7 一张桌子定下整个家',
+      dim: '图纸 24.31\u33a1 \uff5c 客厅净 2.70\u00d73.00m\uff5c 视距 2.45m \uff5c 餐厅净 2.20\u00d71.95m \uff5c 玄关净 2.00\u00d71.60m \uff5c 过厅净宽 1.20m',
+      mood: '\u5ba2\u5385\u3001\u9910\u5385\u3001\u7384\u5173\u3001\u8fc7\u5385\u5728\u56fe\u7eb8\u4e0a\u662f\u4e00\u4e2a\u8fde\u901a\u7684 24.31\u33a1\uff0c\u4e2d\u95f4\u6ca1\u6709\u4e00\u9053\u5899\u3002\u5165\u6237\u53ea\u7559\u4e00\u5757\u9676\u571f\u7816\u843d\u5c18\u533a\u628a\u6ce5\u5df4\u6321\u5728\u6728\u5730\u677f\u5916\uff0c\u5176\u4f59\u5168\u94fa\u80e1\u6843\u6728\u3001\u65e0\u95e8\u69db\u77f3\u3001\u65e0\u5206\u533a\u7ebf\uff0c\u626b\u5730\u673a\u5668\u4eba\u4e00\u8def\u76f4\u884c\u4e0d\u51cf\u901f\u3002\u5ba2\u5385\u53ea\u653e\u4e09\u6837\u4e1c\u897f\uff1a\u7126\u7cd6\u76ae\u9769\u4e09\u4eba\u6c99\u53d1\u3001\u4f4e\u77ee\u80e1\u6843\u6728\u8336\u51e0\u3001\u4e00\u76cf\u9ec4\u94dc\u843d\u5730\u706f\uff1b\u6ca1\u6709\u7535\u89c6\u67dc\uff0c\u7535\u89c6\u76f4\u63a5\u6302\u5899\uff0c\u4e0b\u65b9\u7559\u7a7a\u7ed9\u626b\u5730\u673a\u3002\u56db\u4eba\u5403\u996d\u7528\u692d\u5706\u684c\u800c\u4e0d\u662f\u65b9\u684c\uff1a\u6ca1\u6709\u76f4\u89d2\uff0c\u8d70\u9053\u987a\u6ed1\uff0c\u5c0f\u5b69\u8dd1\u52a8\u4e0d\u6613\u78d5\u78b0\u3002',
+      why: '\u89c6\u8ddd\u53ea\u6709 2.45m\uff0c\u7535\u89c6\u6700\u5927 65 \u5bf8\uff0c\u518d\u5927\u5c31\u8981\u4ef0\u5934\u3002\u6c99\u53d1\u9760\u4e1c\u5899\u800c\u4e0d\u7f6e\u4e2d\uff0c\u662f\u4e3a\u4e86\u8ba9\u5357\u5411\u843d\u5730\u7a97\u7684\u5149\u94fa\u6ee1\u6574\u7247\u5730\u9762\u2014\u2014\u4e2d\u53e4\u98ce\u7684\u6838\u5fc3\u4e0d\u662f\u5bb6\u5177\uff0c\u662f\u5149\u3002\u9910\u684c\u79bb\u5899 0.85m\uff0c\u591f\u4e00\u4e2a\u6210\u5e74\u4eba\u4fa7\u8eab\u901a\u8fc7\uff0c\u4e0d\u4e3a\u62c9\u6905\u5b50\u7559\u5938\u5f20\u7684 1.2m\u3002\u8fc7\u5385\u51c0\u5bbd\u5fc5\u987b 1.20m\uff0c\u4f4e\u4e8e 1.10m \u4e24\u4eba\u8fce\u9762\u8981\u4fa7\u8eab\uff0c\u5bb6\u6709\u8001\u4eba\u65f6\u662f\u7edb\u5012\u9ad8\u53d1\u533a\u3002\u7384\u5173\u4e0d\u505a\u72ec\u7acb 800 \u5e93\uff1a98\u33a1 \u91cc 2 \u5e73\u65b9\u7c73\u7b49\u4e8e\u5403\u6389\u5ba2\u9910\u5385 8% \u9762\u79ef\uff0c\u4e00\u7ec4 1.40m \u901a\u9876\u67dc\u5c31\u591f\uff1b\u978b\u67dc\u5e95\u4e0d\u505a\u63a8\u62c9\u677f\uff0c\u76f4\u63a5\u60ac\u7a7a 18cm\u3002',
+      colors: [['\u7126\u7cd6\u76ae\u9769', UIColor.caramel], ['\u80e1\u6843\u6728', UIColor.walnut], ['\u9676\u571f\u7ea2', UIColor.terracotta], ['\u6a44\u6984\u7eff', UIColor.olive], ['\u85e4\u7f16\u539f\u8272', '#C9A76B'], ['\u5976\u6cb9\u767d', UIColor.cream]],
       items: [
-        ['胡桃木椭圆餐桌 1.40×0.90m', '1 张'],
-        ['藤编餐椅（胡桃木框）', '2 把'],
-        ['藤编餐椅（纯藤）', '2 把'],
-        ['黄铜枝形吊灯', '1 盏'],
-        ['餐边柜（封闭平板门）', '1.20m'],
-        ['陶土花器 + 干枝', '1 组']
-      ]
-    }
-  },
-  {
-    id: 'living', name: '客厅', short: '客厅',
-    x0: 6.85, z0: 4.45, w: 2.70, d: 3.00,
-    floor: 'wood', area: 8.1,
-    note: {
-      title: '客厅 · 焦糖皮革是主角',
-      dim: '净尺寸 2.70 × 3.00m ｜ 沙发 2.10m ｜ 视距 2.45m ｜ 南向落地窗 2.70m',
-      mood: '这一间只放三样东西：一张焦糖色皮革三人沙发、一张低矮的胡桃木茶几、一盏落地灯。没有电视柜——电视直接挂墙，下方留空给扫地机。皮革会随使用变深，这是中古家具最迷人的部分。',
-      why: '视距只有 2.45m，所以电视最多 65 寸，再大就要仰头。沙发靠东墙而不是居中摆放，是为了让南向落地窗的光能铺满整片地面——中古风的核心不是家具，是光。',
-      colors: [['焦糖皮革', UIColor.caramel], ['胡桃木', UIColor.walnut], ['奶油白', UIColor.cream], ['陶土红', UIColor.terracotta]],
-      items: [
-        ['焦糖皮革三人沙发 2.10m', '1 张'],
-        ['胡桃木茶几 1.10×0.60m（离地 12cm）', '1 张'],
-        ['65″ 挂墙电视（无电视柜）', '1 台'],
-        ['黄铜落地灯', '1 盏'],
-        ['短绒地毯 2.00×1.40m', '1 张'],
-        ['南向落地窗 + 亚麻窗帘', '2.70m'],
-        ['橄榄绿单人休闲椅', '1 把']
+        ['\u7126\u7cd6\u76ae\u9769\u4e09\u4eba\u6c99\u53d1 2.10m', '1 \u5f20'],
+        ['\u80e1\u6843\u6728\u8336\u51e0 1.10\u00d70.60m\uff08\u79bb\u5730 12cm\uff09', '1 \u5f20'],
+        ['65\u2033 \u6302\u5899\u7535\u89c6\uff08\u65e0\u7535\u89c6\u67dc\uff09', '1 \u53f0'],
+        ['\u80e1\u6843\u6728\u692d\u5706\u9910\u684c 1.40\u00d70.90m', '1 \u5f20'],
+        ['\u85e4\u7f16\u9910\u6905\uff08\u80e1\u6843\u6728\u6846 2 / \u7eaf\u85e4 2\uff09', '4 \u628a'],
+        ['\u9910\u8fb9\u67dc\uff08\u5c01\u95ed\u5e73\u677f\u95e8\uff09', '1.20m'],
+        ['\u901a\u9876\u7384\u5173\u67dc + \u60ac\u7a7a 18cm', '1.40m'],
+        ['\u9676\u571f\u7816\u843d\u5c18\u533a\u5730\u9762', '3.2\u33a1'],
+        ['\u9ec4\u94dc\u540a\u706f\u3001\u843d\u5730\u706f\u3001\u58c1\u706f', '\u5404 1'],
+        ['\u77ed\u7ed2\u5730\u6bef 2.00\u00d71.40m', '1 \u5f20'],
+        ['\u5357\u5411\u843d\u5730\u7a97 + \u4e9a\u9ebb\u5e03', '2.70m']
       ]
     }
   },
@@ -1155,55 +1150,18 @@ const ROOMS = [
     x0: 3.95, z0: 4.45, w: 2.70, d: 3.00,
     floor: 'wood', area: 8.4,
     note: {
-      title: '次卧 · 一房两用',
-      dim: '净尺寸 2.70 × 3.00m ｜ 床 1.50×2.00m ｜ 南向窗 1.50m',
-      mood: '平时是客房兼书房，未来是儿童房。所以床选 1.50m 而不是 1.80m——多出来的 30cm 用来放一张 1.20m 的书桌，两面都能用。',
-      why: '床做离地 12cm 的高脚款而不是榻榻米：榻榻米底部彻底封死，一旦受潮发霉只能整块拆掉。高脚床下能进扫地机，也能塞两个收纳箱。窗帘抬高到离地 10cm，不挡扫地机视线。',
-      colors: [['胡桃木', UIColor.walnut], ['奶油白', UIColor.cream], ['橄榄绿', UIColor.olive], ['亚麻', UIColor.linen]],
+      title: '次卧 \u00b7 \u4e00\u623f\u4e24\u7528',
+      dim: '\u51c0\u5c3a\u5bf8 2.70 \u00d7 3.00m \uff5c \u5e8a 1.50\u00d72.00m \uff5c \u5357\u5411\u7a97 1.50m',
+      mood: '\u5e73\u65f6\u662f\u5ba2\u623f\u517c\u4e66\u623f\uff0c\u672a\u6765\u662f\u513f\u7ae5\u623f\u3002\u6240\u4ee5\u5e8a\u9009 1.50m \u800c\u4e0d\u662f 1.80m\u2014\u2014\u591a\u51fa\u6765\u7684 30cm \u7528\u6765\u653e\u4e00\u5f20 1.20m \u7684\u4e66\u684c\uff0c\u4e24\u9762\u90fd\u80fd\u7528\u3002',
+      why: '\u5e8a\u505a\u79bb\u5730 12cm \u7684\u9ad8\u811a\u6b3e\u800c\u4e0d\u662f\u69bb\u69bb\u7c73\uff1a\u69bb\u69bb\u7c73\u5e95\u90e8\u5f7b\u5e95\u5c01\u6b7b\uff0c\u4e00\u65e6\u53d7\u6f6e\u53d1\u9709\u53ea\u80fd\u6574\u5757\u62c6\u6389\u3002\u9ad8\u811a\u5e8a\u4e0b\u80fd\u8fdb\u626b\u5730\u673a\uff0c\u4e5f\u80fd\u585e\u4e24\u4e2a\u6536\u7eb3\u7bb1\u3002\u7a97\u5e18\u62ac\u9ad8\u5230\u79bb\u5730 10cm\uff0c\u4e0d\u6321\u626b\u5730\u673a\u89c6\u7ebf\u3002',
+      colors: [['\u80e1\u6843\u6728', UIColor.walnut], ['\u5976\u6cb9\u767d', UIColor.cream], ['\u6a44\u6984\u7eff', UIColor.olive], ['\u4e9a\u9ebb', UIColor.linen]],
       items: [
-        ['胡桃木高脚床 1.50×2.00m（离地 12cm）', '1 张'],
-        ['胡桃木书桌 1.20×0.55m', '1 张'],
-        ['封闭式衣柜 1.80m', '1 组'],
-        ['亚麻窗帘（离地 10cm）', '1 套'],
-        ['床头壁灯（黄铜）', '1 盏'],
-        ['南向平开窗', '1.50m']
-      ]
-    }
-  },
-  {
-    id: 'entry', name: '玄关', short: '玄关',
-    x0: 7.55, z0: 2.60, w: 2.00, d: 1.60,
-    floor: 'terracotta', area: 3.2,
-    note: {
-      title: '玄关 · 落尘区的边界',
-      dim: '净尺寸 2.00 × 1.60m ｜ 通顶鞋柜 1.40m ｜ 换鞋凳 0.45m 高',
-      mood: '玄关不做"800 库"那种独立储藏间——98㎡ 的户型里，2 平方米等于吃掉客餐厅 8% 的面积。用一组 1.40m 通顶柜解决：上层放行李箱与换季，中层挂外套，底层悬空 18cm 放当日鞋。',
-      why: '鞋柜底部坚决不做推拉板。那种设计要用脚勾出来再踢回去，两步动作，还要清理板面积灰。直接悬空 18cm，脱鞋往里一踢就完事。陶土砖只铺这一小块，是把外面的尘土挡在木地板之外。',
-      colors: [['陶土砖', UIColor.terracotta], ['胡桃木', UIColor.walnut], ['奶油白', UIColor.cream], ['黄铜', UIColor.brass]],
-      items: [
-        ['陶土砖落尘区地面', '3.2㎡'],
-        ['通顶玄关柜（封闭平板门）', '1.40m'],
-        ['柜底悬空 18cm（放当日鞋）', '1 处'],
-        ['换鞋凳 + 软垫', '1 只'],
-        ['黄铜壁灯 + 全身镜', '1 套'],
-        ['内嵌感应灯带', '1 组']
-      ]
-    }
-  },
-  {
-    id: 'hall', name: '过厅', short: '过厅',
-    x0: 2.45, z0: 3.15, w: 2.50, d: 1.20,
-    floor: 'wood', area: 3.0,
-    note: {
-      title: '过厅 · 三条动线的交汇点',
-      dim: '净宽 1.20m ｜ 通往主卧 / 次卧 / 客卫',
-      mood: '过厅是全屋动线的十字路口，净宽必须做到 1.20m——低于 1.10m 时，两个人迎面走过要侧身，家里有老人时这是绊倒高发区。',
-      why: '这一小块地面全用同一款胡桃木地板，不做门槛石、不做分区线。视觉上把三个卧室连成一个整体，功能上让扫地机能一路直行不减速。',
-      colors: [['胡桃木地板', UIColor.walnut], ['奶油白', UIColor.cream], ['黄铜', UIColor.brass]],
-      items: [
-        ['通铺胡桃木地板（无门槛石）', '3.0㎡'],
-        ['尽头装饰画（中古抽象）', '1 幅'],
-        ['柜底灯带洗墙', '1 组']
+        ['\u80e1\u6843\u6728\u9ad8\u811a\u5e8a 1.50\u00d72.00m\uff08\u79bb\u5730 12cm\uff09', '1 \u5f20'],
+        ['\u80e1\u6843\u6728\u4e66\u684c 1.20\u00d70.55m', '1 \u5f20'],
+        ['\u5c01\u95ed\u5f0f\u8863\u67dc 1.80m', '1 \u7ec4'],
+        ['\u4e9a\u9ebb\u7a97\u5e18\uff08\u79bb\u5730 10cm\uff09', '1 \u5957'],
+        ['\u5e8a\u5934\u58c1\u706f\uff08\u9ec4\u94dc\uff09', '1 \u76cf'],
+        ['\u5357\u5411\u5e73\u5f00\u7a97', '1.50m']
       ]
     }
   },
@@ -1236,8 +1194,8 @@ const OVERALL = {
   meta: '建面 98.0㎡ · 套内约 81.4㎡ · 层高 2.80m · 南向三面采光',
   notes: [
     {
-      h: '空间骨架',
-      p: '三房两厅两卫，南向 9.7m 面宽。北侧一排是"服务区"——主卫、电竞房、客卫、厨房；南侧一排是"生活区"——主卧、次卧、客厅，全部朝南。中间的过厅与餐厅把两条带子连起来。'
+      h: '空间骨架 · 8 个空间',
+      p: '三房两厅两卫，南向 9.7m 面宽，按图纸是 8 个空间：主卧套间（衣帽间在套内）/ 次卧 / 电竞房 / 客餐厅 / 开放厨房 / 主卫 / 客卫 / 南向阳台。北侧一排是"服务区"——主卫、电竞房、客卫、厨房；南侧一排是"生活区"——主卧、次卧、客厅，全部朝南。中间的客餐厅（玄关与过厅都在这一块里）把两条带子连起来，不加隔墙。'
     },
     {
       h: '光的三层设计',
@@ -1578,15 +1536,9 @@ function buildShell() {
   // 餐厅 / 玄关 半高分隔墙
   makeWall(7.40, 3.20, 7.40, 4.20, { t: T_IN, h: 1.05, mat: M.wall });
 
-  // 玄关 南墙
-  makeWall(7.40, 4.20, W, 4.20, { t: T_IN, mat: M.wall });
 
-  // 过厅 东墙（带通往客厅的门洞）
-  makeWall(5.00, 2.05, 5.00, 4.40, {
-    t: T_IN, mat: M.wall,
-    openings: [{ at: 1.55, w: 1.05, y0: 0, y1: 2.15 }]
-  });
-  makeWall(5.00, 4.40, 6.70, 4.40, { t: T_IN, mat: M.wall });
+  /* 客餐厅是一个连通空间：玄关、过厅与客厅/餐厅之间不做隔墙，
+     只保留餐厅与玄关之间那道 1.05m 高的半高隔断 */
 
   buildBalconyGlass();
 }
@@ -1638,21 +1590,30 @@ function buildFloors() {
     return M.floorWood;
   };
 
-  ROOMS.forEach(r => {
-    const mat = floorMatOf(r.floor).clone();
+  /* 铺一块地面；同一房间可以由多块拼成（如客餐厅） */
+  function addSlab(x, z, w, d, kind, room) {
+    const mat = floorMatOf(kind).clone();
     if (mat.map) {
       mat.map = mat.map.clone();
       mat.map.needsUpdate = true;
-      const rep = r.floor === 'wood' ? 1.15 : (r.floor === 'terracotta' ? 0.9 : 0.75);
-      mat.map.repeat.set(Math.max(1, r.w * rep), Math.max(1, r.d * rep));
+      const rep = kind === 'wood' ? 1.15 : (kind === 'terracotta' ? 0.9 : 0.75);
+      mat.map.repeat.set(Math.max(1, w * rep), Math.max(1, d * rep));
     }
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(r.w, r.d), mat);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
     mesh.rotation.x = -Math.PI / 2;
-    mesh.position.set(r.x0 + r.w / 2, 0.004, r.z0 + r.d / 2);
+    mesh.position.set(x + w / 2, 0.004, z + d / 2);
     mesh.receiveShadow = true;
-    mesh.userData.room = r;
+    mesh.userData.room = room;
     scene.add(mesh);
-    roomMeshes.push({ mesh, room: r });
+    roomMeshes.push({ mesh, room });
+  }
+
+  ROOMS.forEach(r => {
+    if (r.parts && r.parts.length) {
+      r.parts.forEach(([x, z, w, d, kind]) => addSlab(x, z, w, d, kind || r.floor, r));
+    } else {
+      addSlab(r.x0, r.z0, r.w, r.d, r.floor, r);
+    }
   });
 
   // 阳台地面
@@ -3629,9 +3590,9 @@ function showOverall() {
   h += '<div class="sec"><h3>空间数据</h3><div class="spec">' +
     OVERALL.stats.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') +
     '</div></div>';
-  h += '<div class="sec"><h3>房间索引</h3><ul class="flist">' +
+  h += '<div class="sec"><h3>房间索引 · ' + ROOMS.filter(r => !r.minor).length + ' 个空间</h3><ul class="flist">' +
     ROOMS.map(r => '<li data-room="' + r.id + '" style="cursor:pointer"><span class="nm">' +
-      esc(r.name) + '</span><span class="vl">' + r.area.toFixed(1) + '㎡</span></li>').join('') +
+      esc(r.name) + (r.minor ? '（附属）' : '') + '</span><span class="vl">' + r.area.toFixed(1) + '㎡</span></li>').join('') +
     '</ul></div>';
   setPanel(OVERALL.title, OVERALL.meta, h);
 
@@ -3688,21 +3649,21 @@ function showItem(info) {
 /* ---------- 部件清单 ---------- */
 const PART_ROOM = {
   '胡桃木地板（全屋通铺）': 'living',
-  '陶土手工砖（玄关+厨房）': 'entry',
+  '陶土手工砖（玄关+厨房）': 'living',
   '水磨石（两卫+阳台）': 'bathM',
   '焦糖皮革三人沙发': 'living',
-  '胡桃木椭圆餐桌': 'dining',
-  '藤编餐椅': 'dining',
+  '胡桃木椭圆餐桌': 'living',
+  '藤编餐椅': 'living',
   '胡桃木中岛台': 'kitchen',
   '双屏电竞桌': 'gaming',
   'U 型全挂衣柜': 'cloak',
   '悬浮双人床 1.8m': 'master',
   '高脚床 1.5m（次卧）': 'second',
   '亚麻落地窗帘': 'living',
-  '黄铜灯具（吊灯+壁灯）': 'dining',
+  '黄铜灯具（吊灯+壁灯）': 'living',
   '橄榄绿单人椅': 'living',
   '短绒地毯': 'living',
-  '中古抽象挂画': 'hall',
+  '中古抽象挂画': 'living',
   '线性地漏': 'bathG',
   '洗烘套装': 'balcony'
 };
@@ -3754,10 +3715,21 @@ function buildMinimap() {
     '" fill="none" stroke="rgba(201,162,39,.34)" stroke-width="0.16" rx="0.06"/>';
 
   ROOMS.forEach(r => {
-    const cx = (r.x0 + r.w / 2), cz = (r.z0 + r.d / 2);
-    g += '<rect class="rm" data-room="' + r.id + '" x="' + r.x0.toFixed(2) + '" y="' + r.z0.toFixed(2) +
-      '" width="' + r.w.toFixed(2) + '" height="' + r.d.toFixed(2) + '" rx="0.04" fill="' +
-      (PLAN_FILL[r.floor] || 'rgba(120,116,108,.4)') + '"/>';
+    /* 标签放在最大的一块地上，避免多块拼成的空间标签跑到邻居家 */
+    let cx = r.x0 + r.w / 2, cz = r.z0 + r.d / 2;
+    if (r.parts && r.parts.length) {
+      const big = r.parts.reduce((a, b) => (b[2] * b[3] > a[2] * a[3] ? b : a));
+      cx = big[0] + big[2] / 2; cz = big[1] + big[3] / 2;
+    }
+    /* 一个空间可能由多块矩形拼成，逐块画出（共用同一个 data-room） */
+    const slabs = r.parts && r.parts.length ? r.parts : [[r.x0, r.z0, r.w, r.d, r.floor]];
+    const isMain = !r.minor;
+    slabs.forEach(([x, z, w, d, kind]) => {
+      g += '<rect class="rm" data-room="' + r.id + '" x="' + x.toFixed(2) + '" y="' + z.toFixed(2) +
+        '" width="' + w.toFixed(2) + '" height="' + d.toFixed(2) + '" rx="0.04" fill="' +
+        (PLAN_FILL[kind || r.floor] || 'rgba(120,116,108,.4)') + '"' +
+        (isMain ? '' : ' stroke-dasharray="0.10 0.08"') + '/>';
+    });
     const showArea = r.w >= 1.9 && r.d >= 1.3;
     g += '<text class="rt" x="' + cx.toFixed(2) + '" y="' + (cz + (showArea ? -0.06 : 0.1)).toFixed(2) + '">' + esc(r.short) + '</text>';
     if (showArea) {
@@ -3905,7 +3877,7 @@ function boot() {
     return;
   }
   const ld = document.getElementById('load');
-  ld.querySelector('.tip').textContent = '共 ' + ROOMS.length + ' 个空间 · ' + PART_LIST.length + ' 项部件已就绪';
+  ld.querySelector('.tip').textContent = '共 ' + ROOMS.filter(r => !r.minor).length + ' 个空间 · ' + PART_LIST.length + ' 项部件已就绪';
   setTimeout(() => ld.classList.add('out'), 620);
   setTimeout(() => { ld.style.display = 'none'; }, 1400);
 
