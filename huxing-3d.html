@@ -1095,14 +1095,13 @@ const ROOMS = [
     note: {
       title: '玄关 · 北向入户的 1.15m',
       dim: '净尺寸 1.15 × 2.00m ｜ 入户门 1.00m ｜ 通顶柜深 0.38m',
-      mood: '图纸上入户在北侧——正对着南面的大阳台，进门一直走到底就是采光面。不到 2.4 ㎡ 的玄关只做三件事：一组通顶鞋柜、一张换鞋凳、一面全身镜。',
+      mood: '图纸上入户在北侧——正对着南面的大阳台，进门一直走到底就是采光面。进门之后一条直路通到大横厅，中间不摆任何东西。**右手厨房、左手通顶鞋柜**，不到 2.4 ㎡ 的玄关只做这三件事：一组通顶鞋柜（西墙）、一张换鞋凳 + 一面全身镜（东墙）。',
       why: '玄关不做“独立 800 库”——在 98㎡ 的户型里，2 平方米等于吃掉客餐厅 8% 的面积。鞋柜底部悬空 18cm 放当日鞋，坚决不做推拉板；地面铺陶土手工砖做落尘区，与木地板平接不留高差（扫地机器人要过）。',
       colors: [['陶土砖', UIColor.terracotta], ['胡桃木', UIColor.walnut], ['黄铜', UIColor.brass], ['焦糖皮革', UIColor.caramel]],
       items: [
         ['陶土手工砖落尘区', '2.3㎡'],
-        ['通顶玄关柜 1.40m（底悬空 18cm）', '1 组'],
-        ['换鞋凳（焦糖皮革）', '1 张'],
-        ['全身镜 + 壁灯', '1 套'],
+        ['通顶玄关柜 1.40m（西墙·左手，底悬空 18cm）', '1 组'],
+        ['换鞋凳 + 全身镜（东墙·右手）', '1 组'],
         ['入户门（可外部应急开启）', '1 扇']
       ]
     }
@@ -1112,19 +1111,18 @@ const ROOMS = [
     x0: 7.70, z0: -1.40, w: 1.85, d: 3.35,
     floor: 'terracotta', area: 6.2,
     note: {
-      title: '厨房 · 开放中岛的取舍',
-      dim: '净尺寸 1.85 × 3.35m（含向北突出 1.40m）｜ 台面高 0.88m ｜ 中岛 1.55 × 0.70m',
-      mood: '拆掉厨房南墙做成开放式，用一张 1.55m 的胡桃木中岛当作"厨房与客厅之间的桌子"。岛台面向客厅那一侧做吧台位，早上在这里吃早饭，比餐桌更方便。',
-      why: '厨房在图纸上向北突出一截，正好把烹饪区独立成一个腔体；与玄关只隔一道墙，进门右手就是厨房。中式爆炒做全开放是有代价的。折中方案：灶台上方加 900m³/h 以上的大吸力烟机 + 岛台侧面留 20cm 挡水翻边，油烟被控制在灶区一米内。陶土砖只铺地面，墙面用亮光釉面——柔光砖在厨房墙面上，油污会渗进微孔里擦不掉。',
+      title: '厨房 · 1.85m 净宽，不做中岛',
+      dim: '净尺寸 1.85 × 3.35m（含向北突出 1.40m）｜ L 型台面 2.70m ｜ 单侧过道 1.25m',
+      mood: '厨房南侧完全开放，进门右手就是它，一条直路通到大横厅。净宽只有 1.85m——中岛两侧各要 0.9m 过道，1.85−0.70＝1.15m 根本站不下人，所以这里老老实实做 L 型：北墙灶台 + 东墙水槽，中间留 1.25m 单侧过道。早餐位不要挤在过道上，让给餐厅那张 1.40m 圆桌。',
+      why: '厨房在图纸上向北突出一截，正好把烹饪区独立成一个腔体；与玄关只隔一道墙，进门右手就是厨房。中式爆炒做全开放是有代价的。折中方案：灶台上方加 900m³/h 以上的大吸力烟机 + 台面靠外侧做 20cm 挡水翻边，油烟被控制在灶区一米内。陶土砖只铺地面（1.85×3.35 这一格，不外溢到餐厅），墙面用亮光釉面——柔光砖在厨房墙面上，油污会渗进微孔里擦不掉。',
       colors: [['陶土砖', UIColor.terracotta], ['胡桃木', UIColor.walnut], ['奶油白', UIColor.cream], ['黄铜', UIColor.brass]],
       items: [
-        ['陶土砖地面（手工砖）', '4.6㎡'],
-        ['胡桃木中岛 1.55×0.70m', '1 座'],
-        ['奶油白 L 型橱柜 + 岩板台面', '3.30m'],
+        ['陶土砖地面（手工砖）', '6.2㎡'],
+        ['奶油白 L 型橱柜 + 岩板台面', '2.70m'],
         ['大吸力烟机（900m³/h+）', '1 台'],
         ['嵌入式洗碗机（一级能效）', '1 台'],
-        ['黄铜吊灯 × 2（岛台上方）', '2 盏'],
-        ['地柜下拉拉篮 + 调味拉篮', '3 组']
+        ['地柜下拉拉篮 + 调味拉篮', '3 组'],
+        ['黄铜托盘 + 陶罐（台面落点）', '1 组']
       ]
     }
   },
@@ -1139,7 +1137,7 @@ const ROOMS = [
       [4.60, 2.17, 0.55, 2.00, 'wood'],
       [7.35, 2.17, 0.30, 2.00, 'wood'],
       [2.37, 3.12, 1.55, 1.05, 'wood'],
-      [7.58, 1.95, 1.97, 2.52, 'terracotta'],
+      [7.58, 1.95, 1.97, 2.52, 'wood'],
       [3.92, 4.17, 5.63, 3.28, 'wood']
     ],
     note: {
@@ -1197,7 +1195,7 @@ const OVERALL = {
     },
     {
       h: '光的三层设计',
-      p: '基础层用 3000K 嵌入式筒灯洗墙，中间层是四盏黄铜吊灯（岛台 ×2、餐桌 ×1、玄关 ×1），重点层是柜底灯带与壁灯。全屋不装主灯，也不装灯带天花——吊顶少做一层造型，就少一圈接灰的缝隙。'
+      p: '基础层用 3000K 嵌入式筒灯洗墙，中间层是两盏黄铜吊灯（餐桌 ×1、玄关 ×1），重点层是柜底灯带与壁灯。全屋不装主灯，也不装灯带天花——吊顶少做一层造型，就少一圈接灰的缝隙。'
     },
     {
       h: '材质逻辑',
@@ -1228,7 +1226,6 @@ const PART_LIST = [
   ['焦糖皮革三人沙发', '1 张', UIColor.caramel],
   ['胡桃木椭圆餐桌', '1 张', UIColor.walnut],
   ['藤编餐椅', '4 把', '#C9A76B'],
-  ['胡桃木中岛台', '1 座', UIColor.walnut],
   ['双屏电竞桌', '1 张', UIColor.walnut],
   ['U 型全挂衣柜', '3 面', UIColor.walnut],
   ['悬浮双人床 1.8m', '1 张', UIColor.linen],
@@ -1540,8 +1537,8 @@ function buildShell() {
      图纸上 主卧/多功能室 之间是实心剪力墙，不可动；能动的只有这两处轻隔墙。
      拆前须查结构图 + 物业报备；拆完三间原本各自找坡，要重新做地面找平。 */
 
-  // 餐厅 / 厨房前落尘区 半高分隔墙
-  makeWall(7.64, 2.60, 7.64, 4.20, { t: T_IN, h: 1.05, mat: M.wall });
+  /* 原「餐厅 / 玄关半高隔断」已取消：玄关移到北侧、中岛取消后，
+     这道 1.05m 矮墙会变成大横厅中间一堵凭空立着的墙，挡住进门到阳台的直路 */
 
 
   /* 客餐厅是一个连通空间：玄关、过厅与客厅/餐厅之间不做隔墙，
@@ -2312,7 +2309,7 @@ function buildDining() {
   scene.add(g);
 }
 
-/* ---------- 厨房：L 型橱柜 + 开放中岛 ---------- */
+/* ---------- 厨房：L 型橱柜（1.85m 净宽，不做中岛） ---------- */
 function buildKitchen() {
   const g = new THREE.Group();
 
@@ -2369,64 +2366,25 @@ function buildKitchen() {
 
   regPick(g, {
     name: 'L 型橱柜 + 嵌入式电器',
-    sub: '奶油白 · 台面 2.70m · 大吸力烟机 900m³/h',
-    desc: '中厨做全开放是要付代价的。折中方案：灶台上方加大吸力烟机，岛台侧面做 20cm 挡水翻边，油烟被控制在灶区一米内。墙面用亮光釉面——柔光砖的微孔会吃住油污，擦不掉。'
+    sub: '奶油白 L 型 · 台面 2.70m · 大吸力烟机 900m³/h',
+    desc: '中厨做全开放是要付代价的。折中方案：灶台上方加大吸力烟机 + 台面外侧 20cm 挡水翻边，油烟被控制在灶区一米内。不做中岛是因为净宽只有 1.85m，中岛两侧各需 0.9m 过道，放进去人就走不过去了。'
   });
 
-  /* 开放式中岛 1.55 × 0.70 */
-  const island = new THREE.Group();
-  const iw = 1.55, id = 0.70, ih = 0.88;
-  island.add(place(box(iw, ih - 0.10, id, M.wood), 0, (ih - 0.10) / 2 + 0.10, 0));
-  // 台面（岩板，稍外扩）
-  island.add(place(box(iw + 0.08, 0.045, id + 0.08, M.creamDark), 0, ih + 0.022, 0));
-  // 底部踢脚（内缩，形成悬浮感）
-  island.add(place(box(iw - 0.14, 0.10, id - 0.14, M.woodDark), 0, 0.05, 0));
-  // 侧面挡水翻边（面向灶台侧）
-  island.add(place(box(iw + 0.08, 0.10, 0.02, M.creamDark), 0, ih + 0.095, -id / 2 - 0.03));
-  // 吧台吊脚 + 吧凳
-  const barTop = box(iw + 0.08, 0.05, 0.28, M.wood);
-  barTop.position.set(0, ih + 0.022, id / 2 + 0.18);
-  island.add(barTop);
-  island.add(place(box(iw + 0.08, 0.05, 0.02, M.woodDark), 0, ih + 0.022, id / 2 + 0.32));
-
-  function makeBarStool(ox, oz) {
-    const s = new THREE.Group();
-    s.add(place(cyl(0.175, 0.175, 0.055, M.leatherOlive, 20), 0, 0.62, 0));
-    s.add(place(cyl(0.022, 0.022, 0.60, M.brassDark, 10), 0, 0.30, 0));
-    s.add(place(cyl(0.16, 0.16, 0.025, M.brassDark, 18), 0, 0.015, 0));
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.010, 6, 16), M.brass);
-    ring.rotation.x = Math.PI / 2;
-    s.add(place(ring, 0, 0.20, 0));
-    s.position.set(ox, 0, oz);
-    return s;
-  }
-  island.add(makeBarStool(-0.45, id / 2 + 0.30));
-  island.add(makeBarStool(0.45, id / 2 + 0.30));
-
-  island.position.set(8.62, 0, 2.32);
-  regPick(island, {
-    name: '胡桃木开放中岛',
-    sub: '1.55 × 0.70m · 台面高 0.88m · 侧接吧台',
-    desc: '厨房与客厅之间的桌子。面向客厅那侧做了吧台位 + 两只橄榄绿皮革吧凳，早上在这里吃早饭比餐桌方便。岛台侧面做了 20cm 挡水翻边挡住灶区油烟。'
-  });
-  g.add(island);
-
-  /* 岛台上方两盏黄铜吊灯 */
-  const p1 = makePendant(8.15, 2.05, 2.32, 0.15, 0.68);
-  const p2 = makePendant(9.09, 2.05, 2.32, 0.15, 0.68);
-  regPick(p1, { name: '黄铜吊灯 ×2', sub: '岛台上方 · 3000K', desc: '两盏小口径吊灯正好打亮台面操作区，不做整片灯带——少一层造型就少一圈接灰的缝。' });
-  g.add(p1); g.add(p2);
-
-  /* 岛台摆件：砧板 + 陶罐 */
-  const board = box(0.34, 0.02, 0.24, M.woodLight);
-  g.add(place(board, 8.35, 0.91, 2.32));
-  const jar = new THREE.Mesh(new THREE.LatheGeometry(
+  /* 不再做独立中岛 —— 厨房净宽只有 1.85m，中岛两侧各需 0.9m 过道，
+     1.85 - 0.70 = 1.15m 根本不成立。之前的 1.55m 中岛只能横在入户到横厅
+     的动线上，把唯一一条直路堵死。早餐位让给餐厅那张 1.40m 圆桌。 */
+  /* 东柜台面尽端加一块 0.30m 黄铜小托盘 + 陶罐，作为视觉落点 */
+  const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 20), M.brassDark);
+  tray.position.set(9.19, baseH + 0.048, 0.30);
+  tray.castShadow = true;
+  g.add(tray);
+  const jar2 = new THREE.Mesh(new THREE.LatheGeometry(
     [new THREE.Vector2(0.05, 0), new THREE.Vector2(0.07, 0.06),
      new THREE.Vector2(0.068, 0.13), new THREE.Vector2(0.045, 0.16)], 16
-  ), M.cream);
-  jar.position.set(8.95, 0.905, 2.25);
-  jar.castShadow = true;
-  g.add(jar);
+  ), M.terracotta);
+  jar2.position.set(9.19, baseH + 0.058, 0.30);
+  jar2.castShadow = true;
+  g.add(jar2);
 
   scene.add(g);
 }
@@ -3149,26 +3107,26 @@ function buildEntry() {
   });
   g.add(dr);
 
-  /* 通顶鞋柜 1.40m（靠东墙，深 0.36） */
+  /* 通顶鞋柜 1.40m（靠西墙＝进门左手，深 0.36） */
   const cab = new THREE.Group();
   const cd = 0.36, cw = 1.40, ch = 2.42;
   cab.add(place(box(cd, ch, cw, M.wood), 0, ch / 2, 0));
   // 平板门板（朝西）
-  cab.add(place(box(0.024, ch - 0.24, cw - 0.04, M.woodLight), -cd / 2 - 0.012, ch / 2 + 0.10, 0));
+  cab.add(place(box(0.024, ch - 0.24, cw - 0.04, M.woodLight), cd / 2 + 0.012, ch / 2 + 0.10, 0));
   // 上柜 / 中空 / 下柜 分缝
-  cab.add(place(box(0.026, 0.012, cw - 0.04, M.woodDark), -cd / 2 - 0.026, 1.46, 0));
-  cab.add(place(box(0.026, 0.012, cw - 0.04, M.woodDark), -cd / 2 - 0.026, 0.98, 0));
+  cab.add(place(box(0.026, 0.012, cw - 0.04, M.woodDark), cd / 2 + 0.026, 1.46, 0));
+  cab.add(place(box(0.026, 0.012, cw - 0.04, M.woodDark), cd / 2 + 0.026, 0.98, 0));
   // 中空段（钥匙、外套挂钩）
   cab.add(place(box(0.02, 0.44, cw - 0.10, new THREE.MeshStandardMaterial({
     color: 0x2A2018, roughness: 0.95
-  })), -cd / 2 + 0.010, 1.22, 0));
+  })), cd / 2 - 0.010, 1.22, 0));
   for (let i = 0; i < 3; i++) {
-    cab.add(place(cyl(0.008, 0.008, 0.07, M.brass, 8), -cd / 2 - 0.03, 1.31, -0.36 + i * 0.36));
+    cab.add(place(cyl(0.008, 0.008, 0.07, M.brass, 8), cd / 2 + 0.03, 1.31, -0.36 + i * 0.36));
   }
   // 黄铜拉手
   [-0.42, 0.42].forEach(pz => {
-    cab.add(place(cyl(0.007, 0.007, 0.26, M.brass, 8), -cd / 2 - 0.034, 1.72, pz));
-    cab.add(place(cyl(0.007, 0.007, 0.18, M.brass, 8), -cd / 2 - 0.034, 0.66, pz));
+    cab.add(place(cyl(0.007, 0.007, 0.26, M.brass, 8), cd / 2 + 0.034, 1.72, pz));
+    cab.add(place(cyl(0.007, 0.007, 0.18, M.brass, 8), cd / 2 + 0.034, 0.66, pz));
   });
   // 底层悬空 18cm 放当日鞋
   cab.add(place(box(cd - 0.05, 0.18, cw - 0.12, new THREE.MeshStandardMaterial({
@@ -3177,22 +3135,22 @@ function buildEntry() {
   // 中空底部灯带
   cab.add(place(box(cd - 0.06, 0.012, cw - 0.12, new THREE.MeshStandardMaterial({
     color: 0xFFE8C0, emissive: 0xFFD9A0, emissiveIntensity: 1.6
-  })), -0.02, 1.00, 0));
-  cab.position.set(7.40, 0, 1.30);
+  })), 0.02, 1.00, 0));
+  cab.position.set(6.60, 0, 1.30);
   regPick(cab, {
-    name: '通顶玄关柜 1.40m',
+    name: '通顶玄关柜 1.40m（进门左手）',
     sub: '深 0.36m · 中空 0.46m · 底部悬空 18cm',
     desc: '玄关不做“独立 800 库”——在 98㎡ 的户型里，2 平方米等于吃掉客餐厅 8% 的面积。用一组 1.40m 通顶柜解决：上层放行李箱与换季，中空挂外套，底层悬空 18cm 放当日鞋。鞋柜底部坚决不做推拉板——脱鞋往里一踢就完事。'
   });
   g.add(cab);
 
-  /* 换鞋凳（靠西墙）*/
+  /* 换鞋凳（靠东墙＝进门右手）*/
   const bench = new THREE.Group();
   bench.add(place(box(0.34, 0.06, 0.70, M.leather), 0, 0.42, 0));
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     bench.add(place(cyl(0.014, 0.018, 0.39, M.brassDark, 8), sx * 0.12, 0.195, sz * 0.28));
   });
-  bench.position.set(6.64, 0, 1.58);
+  bench.position.set(7.36, 0, 1.58);
   regPick(bench, {
     name: '换鞋凳（焦糖皮革）',
     sub: '0.70 × 0.34m · 座高 0.45m',
@@ -3200,17 +3158,17 @@ function buildEntry() {
   });
   g.add(bench);
 
-  /* 全身镜（西墙，正对入户门）+ 壁灯 */
+  /* 全身镜（东墙，进门右手）+ 壁灯 */
   const mirror = new THREE.Mesh(
     new THREE.PlaneGeometry(0.52, 1.58),
     new THREE.MeshStandardMaterial({ color: 0xC8D4D8, roughness: 0.04, metalness: 0.94 })
   );
-  mirror.position.set(6.46, 1.08, 1.05);
-  mirror.rotation.y = Math.PI / 2;
+  mirror.position.set(7.56, 1.08, 1.05);
+  mirror.rotation.y = -Math.PI / 2;
   g.add(mirror);
-  g.add(place(box(0.02, 1.64, 0.03, M.brass), 6.47, 1.08, 0.78));
-  g.add(place(box(0.02, 1.64, 0.03, M.brass), 6.47, 1.08, 1.32));
-  g.add(makeWallLamp(6.48, 1.78, 1.05, Math.PI / 2));
+  g.add(place(box(0.02, 1.64, 0.03, M.brass), 7.55, 1.08, 0.78));
+  g.add(place(box(0.02, 1.64, 0.03, M.brass), 7.55, 1.08, 1.32));
+  g.add(makeWallLamp(7.54, 1.78, 1.05, -Math.PI / 2));
 
   /* 落尘区地垫（陶土聘砖地面上）*/
   const mat2 = box(0.72, 0.014, 0.46, new THREE.MeshStandardMaterial({
@@ -3666,7 +3624,6 @@ const PART_ROOM = {
   '焦糖皮革三人沙发': 'living',
   '胡桃木椭圆餐桌': 'living',
   '藤编餐椅': 'living',
-  '胡桃木中岛台': 'kitchen',
   '双屏电竞桌': 'gaming',
   'U 型全挂衣柜': 'cloak',
   '悬浮双人床 1.8m': 'master',
