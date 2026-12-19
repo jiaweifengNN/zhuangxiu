@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>户型量化对决 · 嘉启90 vs 玖月106 vs 嘉悦113 vs 湖畔大观98</title>
+<title>户型量化对决 · 六户同框｜金地铂樾拾光86 / 听溪105 对比</title>
 <style>
 :root{
   --bg:#0f0f14;
@@ -22,14 +22,16 @@
   --jiuyue:#00e5ff;
   --jiayue:#ffd600;
   --hupan:#7c4dff;
+  --shiguang:#34d399;
+  --tingxi:#ff8a4c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:var(--accent2);text-decoration:none}
 header{text-align:center;padding:60px 20px 40px;background:linear-gradient(135deg,#1a0b2e 0%,#0f0f14 100%);position:relative}
-header::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--jiaqi),var(--jiuyue),var(--jiayue),var(--hupan))}
-h1{font-size:clamp(32px,6vw,64px);font-weight:900;letter-spacing:-1.5px;margin-bottom:12px;background:linear-gradient(90deg,var(--jiaqi),var(--jiuyue),var(--jiayue),var(--hupan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--jiaqi),var(--jiuyue),var(--jiayue),var(--hupan),var(--shiguang),var(--tingxi))}
+h1{font-size:clamp(32px,6vw,64px);font-weight:900;letter-spacing:-1.5px;margin-bottom:12px;background:linear-gradient(90deg,var(--jiaqi),var(--jiuyue),var(--jiayue),var(--hupan),var(--shiguang),var(--tingxi));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .subtitle{font-size:clamp(16px,2.5vw,22px);color:var(--muted);max-width:800px;margin:0 auto}
 .tagline{display:inline-block;margin-top:20px;padding:10px 24px;background:var(--card2);border-radius:999px;font-size:14px;color:var(--accent2);border:1px solid rgba(0,229,255,.2)}
 section{padding:50px 20px;max-width:1500px;margin:0 auto}
@@ -45,6 +47,8 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .plan-card.jiuyue{border-top:5px solid var(--jiuyue)}
 .plan-card.jiayue{border-top:5px solid var(--jiayue)}
 .plan-card.hupan{border-top:5px solid var(--hupan)}
+.plan-card.shiguang{border-top:5px solid var(--shiguang)}
+.plan-card.tingxi{border-top:5px solid var(--tingxi)}
 .plan-header{padding:20px 20px 12px}
 .plan-header h3{font-size:26px;font-weight:800}
 .plan-header .area{font-size:42px;font-weight:900;line-height:1}
@@ -52,9 +56,9 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .plan-header .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .plan-header .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--muted)}
 .image-box{position:relative;width:100%;background:#15151a;overflow:hidden;min-height:280px}
-.image-box img{display:block;width:100%;height:auto;object-fit:contain;background:#15151a}
+.image-box img{display:block;width:100%;height:100%;object-fit:contain;background:#15151a}
 .image-box .img-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;pointer-events:none;z-index:0}
-.image-box img{position:relative;z-index:1}
+.image-box img{position:absolute;top:0;left:0;z-index:1}
 .svg-overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .svg-overlay rect{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.3);stroke-width:1.5;rx:4;transition:all .25s}
 .svg-overlay rect.active{fill:rgba(255,45,122,.3);stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 0 10px var(--accent))}
@@ -66,6 +70,8 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .plan-footer .spec-row .val.good{color:var(--good)}
 .plan-footer .spec-row .val.warn{color:var(--warn)}
 .plan-footer .spec-row .val.bad{color:var(--bad)}
+.plan-footer .spec-row .val.muted{color:var(--muted);font-weight:500}
+.plan-footer .spec-hint{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
 
 /* 区域选择器 */
 .region-selector{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 30px}
@@ -77,10 +83,13 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .zoom-section{background:var(--card);border-radius:24px;padding:28px;margin-top:24px;border:1px solid rgba(255,255,255,.06)}
 .zoom-section h3{font-size:22px;margin-bottom:16px;color:var(--accent2)}
 .zoom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.zoom-card{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
+.zoom-card{position:relative;background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
 .zoom-card .zh{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.75);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;z-index:3}
 .zoom-card .crop-wrap{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#15151a;flex-shrink:0}
 .zoom-card .crop-wrap img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:object-position .3s}
+.zoom-card .crop-missing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:24px;color:var(--muted);font-size:14px;line-height:1.8;background:repeating-linear-gradient(135deg,#15151a,#15151a 12px,#1b1b23 12px,#1b1b23 24px)}
+.zoom-card .crop-missing b{color:var(--text)}
+#regionTable th{white-space:nowrap}
 .zoom-card .crop-desc{padding:16px;font-size:14px;color:var(--muted);flex:1}
 .zoom-card .crop-desc strong{color:var(--text);display:block;margin-bottom:6px;font-size:17px}
 
@@ -93,6 +102,10 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .metrics-table .best{color:var(--good);font-weight:800}
 .metrics-table .worst{color:var(--bad);font-weight:700}
 .metrics-table small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;margin-top:20px}
+.table-scroll .metrics-table{margin-top:0;min-width:980px}
+.table-scroll .metrics-table th:first-child,.table-scroll .metrics-table td:first-child{min-width:190px}
+.scroll-hint{display:none;text-align:right;color:var(--muted);font-size:12px;margin:12px 2px -12px}
 
 /* 条形图 */
 .bar-chart{margin:30px 0}
@@ -100,6 +113,7 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .bar-label{width:150px;font-size:14px;font-weight:700;color:var(--muted);flex-shrink:0;line-height:1.3}
 .bar-label small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
 .bar-group{flex:1;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.bar-scope{font-size:12px;color:var(--muted);line-height:1.5;padding-left:2px}
 .bar-track{height:28px;background:var(--card2);border-radius:999px;overflow:hidden;position:relative;min-width:0}
 .bar{width:0%;height:100%;border-radius:999px;position:relative;transition:width 1s ease-out .2s}
 .bar span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
@@ -113,7 +127,7 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .score-card{background:var(--card);border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.06)}
 .score-card h4{font-size:18px;margin-bottom:16px;color:var(--text)}
 .score-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
-.score-row .name{width:70px;color:var(--muted);font-weight:600}
+.score-row .name{width:86px;color:var(--muted);font-weight:600;flex-shrink:0}
 .score-row .track{flex:1;height:10px;background:var(--card2);border-radius:999px;overflow:hidden;min-width:0}
 .score-row .fill{height:100%;border-radius:999px;transition:width 1s ease-out .3s}
 .score-row .num{width:30px;text-align:right;font-weight:800;flex-shrink:0}
@@ -135,6 +149,48 @@ p.section-desc{color:var(--muted);margin-bottom:28px;font-size:16px}
 .method-box ul{margin:10px 0 0 20px}
 .method-box li{margin:6px 0}
 
+/* 金地铂樾专场 */
+.boyue-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:22px 0}
+.boyue-lead{background:linear-gradient(135deg,rgba(52,211,153,.13),rgba(255,138,76,.10));border:1px solid rgba(52,211,153,.25);border-radius:20px;padding:24px}
+.boyue-lead strong{color:var(--shiguang)}
+.boyue-lead em{color:var(--tingxi);font-style:normal;font-weight:700}
+.boyue-lead p{font-size:16px;line-height:1.85;color:var(--text)}
+.boyue-lead p+p{margin-top:10px}
+.boyue-warning{background:rgba(255,159,28,.08);border:1px solid rgba(255,159,28,.32);border-radius:20px;padding:22px;color:var(--muted);font-size:14px;line-height:1.8}
+.boyue-warning b{color:var(--warn)}
+.delta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 8px}
+.delta-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px 20px}
+.delta-card .dl{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+.delta-card .flow{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:8px 0 6px;font-weight:900;font-size:clamp(20px,2.2vw,29px);line-height:1.25}
+.delta-card .flow .from{color:var(--shiguang)}
+.delta-card .flow .arrow{color:var(--muted);font-size:.65em}
+.delta-card .flow .to{color:var(--tingxi)}
+.delta-card .diff{font-size:14px;font-weight:700}
+.delta-card .diff.up{color:var(--good)}
+.delta-card .diff.flat{color:var(--good)}
+.delta-card .diff.down{color:var(--warn)}
+.delta-card .sub{color:var(--muted);font-size:12px;margin-top:4px}
+.subhead{font-size:clamp(20px,2.6vw,28px);font-weight:800;margin:34px 0 10px;display:flex;align-items:center;gap:10px}
+.subhead small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
+.delta-up{color:var(--good);font-weight:800}
+.delta-down{color:var(--warn);font-weight:800}
+.delta-neutral{color:var(--muted)}
+.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.insight-card{background:var(--card);border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.07);border-top:4px solid var(--muted)}
+.insight-card.pick-s{border-top-color:var(--shiguang)}
+.insight-card.pick-t{border-top-color:var(--tingxi)}
+.insight-card.pick-c{border-top-color:var(--warn)}
+.insight-card h4{font-size:19px;margin-bottom:10px}
+.insight-card.pick-s h4{color:var(--shiguang)}
+.insight-card.pick-t h4{color:var(--tingxi)}
+.insight-card.pick-c h4{color:var(--warn)}
+.insight-card .lead{font-size:14px;color:var(--muted);margin-bottom:8px}
+.insight-card ul{list-style:none}
+.insight-card li{padding:7px 0 7px 20px;position:relative;font-size:14px;line-height:1.7}
+.insight-card li::before{content:"›";position:absolute;left:2px;top:7px;color:var(--muted);font-weight:800}
+.insight-card b{color:var(--text)}
+.source-chip{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:rgba(255,159,28,.12);border:1px solid rgba(255,159,28,.25);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+
 /* 状态提示 */
 .status-note{text-align:center;color:var(--muted);font-size:14px;padding:20px;background:var(--card);border-radius:16px;margin:10px 0}
 
@@ -146,6 +202,15 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
   .metrics-table{font-size:13px}
   .metrics-table th,.metrics-table td{padding:10px 8px}
   .bar-row{gap:10px}
+  .boyue-intro,.insight-grid{grid-template-columns:1fr}
+  .delta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .delta-card{padding:14px}
+  .boyue-lead,.boyue-warning{padding:18px}
+  .subhead{align-items:flex-start;flex-direction:column;gap:4px}
+  .scroll-hint{display:block}
+}
+@media(max-width:420px){
+  .delta-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -153,56 +218,175 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
 
 <header>
   <h1>户型量化对决</h1>
-  <p class="subtitle">嘉启 90㎡ vs 玖月 106㎡ vs 嘉悦 113㎡ vs 湖畔大观·A² 98㎡<br>基于逯薇《小家大变局》《小家越住越大1/2/3》指标体系 · 房间尺寸为图纸标注/估算值</p>
-  <div class="tagline">🔥 不只是看面积，更要看「大局除数 · 红尺蓝尺 · 三通率 · 收纳率」</div>
+  <p class="subtitle">旧四户：嘉启 90㎡ · 玖月 106㎡ · 嘉悦 113㎡ · 湖畔大观 A² 98㎡<br>新增金地铂樾：<b style="color:var(--shiguang)">铂樾·拾光 86㎡</b> · <b style="color:var(--tingxi)">铂樾·听溪 105㎡</b><br><span style="font-size:.82em">六户同框 · 基于逯薇《小家大变局》《小家越住越大1/2/3》指标体系 · 房间尺寸为图纸标注/估算值</span></p>
+  <div class="tagline">🔥 新增金地铂樾两户：先看专场对照，再看六户量化指标</div>
 </header>
 
 <div class="alert-banner" style="background:linear-gradient(90deg,#ff4757,#ff9f1c);color:#fff;text-align:center;padding:16px 20px;font-size:15px;font-weight:600">
-  ✅ 数据口径：玖月 106 为楼书手写实测（净尺寸）；嘉启 90 / 嘉悦 113 为「仙爸探盘」CAD 细化标注（红=轴线含墙体，蓝=净使用尺寸）；<b>湖畔大观 A² 98 仅标注外框总尺寸（上8000/下9700/左7930/右10650mm），内部房间尺寸按外框比例估算</b>。派生指标（大局除数/红蓝尺/收纳率等）为推导估算，最终以开发商合同附图与实测为准。
+  ✅ 数据口径分两层：玖月 106 为楼书手写实测（净尺寸）；嘉启 90 / 嘉悦 113 为「仙爸探盘」CAD 标注；湖畔大观 A² 98 仅外框总尺寸、内部按比例估算。<br>
+  ⚠️ <b>新增金地铂樾两户来自用户供图（水印“光谷毛哥说房”），是第三方测评图，不是开发商备案图</b>：图源标实得 94.6 / 116.1㎡、赠送 34.9 / 34.5㎡、头得率/买得率 110.0% / 110.6%（疑为“实得率”字样）。分室面积多为轴线乘积口径，<b>不是扣墙后的净面积，不与旧四户的“套内估算”混算</b>；最终以合同附图、实测为准。
 </div>
 
 <section id="overview">
-  <h2><span class="emoji">🏠</span>四户总览</h2>
-  <p class="section-desc">建筑面积、房间数来自户型图标题；房间开间/进深来自图纸标注（<strong>手写实测 + 仙爸CAD标注</strong>）或外框比例估算（湖畔大观）。轴线尺寸已按「每边扣约0.12m墙」换算净面积，仅用于四户之间做相对比较，不作为购房或施工依据。</p>
+  <h2><span class="emoji">🏠</span>六户总览</h2>
+  <p class="section-desc">建筑面积、房间数来自户型图标题。旧四户的开间/进深来自手写实测、CAD 标注或外框比例估算，本页换算时按轴线每边扣约 0.12m 墙，仅作相对比较；<strong>金地铂樾两户展示图源原始标注与可确认的派生值，不套用扣墙换算，也不把图源“实得率”写成产权得房率</strong>。</p>
   <div class="plan-grid" id="planGrid"></div>
+</section>
+
+<section id="boyue">
+  <h2><span class="emoji">⚔️</span>金地铂樾专场：拾光 86㎡ vs 听溪 105㎡</h2>
+  <p class="section-desc">只比这两户：同为第三方测评图源，建面多 19㎡，到底多买到了什么？先给结论，再列逐项差额。</p>
+
+  <div class="boyue-intro">
+    <div class="boyue-lead">
+      <p><strong>一句话：</strong>听溪并不是“赠送更狠”，而是用同一档赠送规模换更大的基础面积。<strong>建面 +19.0㎡</strong>，图源实得口径 <strong>+21.5㎡</strong>，图源标示率只从 110.0% 到 110.6%（<strong>+0.6 个百分点</strong>）；图源赠送面积反而少 0.4㎡。</p>
+      <p><em>多出的 19㎡ 主要买了什么？</em>一间 <strong>9.5㎡ 多功能房</strong>（“四室”的第 4 室），外加三间卧室、厨房、玄关的小幅放大；同时图源标注的阳台从 8.4㎡ 缩到 4.7㎡。它是<strong>“三卧 + 多功能房”</strong>，不是四间标准卧室。</p>
+    </div>
+    <div class="boyue-warning">
+      <b>先看口径，别被“110%”带跑。</b><br>
+      ① 图源第三列在拾光图写作“头得率”、听溪图写作“买得率”，疑为“实得率”的错字/异体；本页按图面数值引用，不改写成官方得房率。<br>
+      ② “实得 / 赠送 / 分室面积”均为第三方图示口径；各室标注与轴线尺寸乘积基本吻合，是含墙轴线量级，<b>不是净使用面积</b>。<br>
+      ③ 分室标注相加也与图源实得不完全相等，因此本页不倒推“实得 − 赠送 = 套内”。
+    </div>
+  </div>
+
+  <div class="delta-grid" aria-label="金地铂樾两户核心数值差额">
+    <div class="delta-card">
+      <div class="dl">建筑面积（标题）</div>
+      <div class="flow"><span class="from">86.0</span><span class="arrow">→</span><span class="to">105.0</span><span style="font-size:.55em;font-weight:600">㎡</span></div>
+      <div class="diff up">+19.0㎡　+22.1%</div>
+      <div class="sub">听溪比拾光多约 1/5 的建筑面积</div>
+    </div>
+    <div class="delta-card">
+      <div class="dl">图源实得面积</div>
+      <div class="flow"><span class="from">94.6</span><span class="arrow">→</span><span class="to">116.1</span><span style="font-size:.55em;font-weight:600">㎡</span></div>
+      <div class="diff up">+21.5㎡　+22.7%</div>
+      <div class="sub">第三方图源口径，非合同套内</div>
+    </div>
+    <div class="delta-card">
+      <div class="dl">图源赠送面积</div>
+      <div class="flow"><span class="from">34.9</span><span class="arrow">→</span><span class="to">34.5</span><span style="font-size:.55em;font-weight:600">㎡</span></div>
+      <div class="diff down">−0.4㎡　−1.1%</div>
+      <div class="sub">两户赠送总量接近，听溪并未更多</div>
+    </div>
+    <div class="delta-card">
+      <div class="dl">图源“实得率”标注 *</div>
+      <div class="flow"><span class="from">110.0</span><span class="arrow">→</span><span class="to">110.6</span><span style="font-size:.55em;font-weight:600">%</span></div>
+      <div class="diff flat">+0.6 个百分点</div>
+      <div class="sub">几乎同档；* 原图字样见上方说明</div>
+    </div>
+  </div>
+
+  <h3 class="subhead">📋 逐项对照 <small>面积单位：㎡；均为图源分室标注，非实测净面积</small></h3>
+  <div class="scroll-hint">表格可左右滑动查看完整列 →</div>
+  <div class="table-scroll">
+    <table class="metrics-table boyue-table">
+      <thead><tr><th>指标</th><th style="color:var(--shiguang)">铂樾·拾光 86</th><th style="color:var(--tingxi)">铂樾·听溪 105</th><th>差额 / 怎么读</th></tr></thead>
+      <tbody>
+        <tr><td>房型（标题）</td><td><b>3室2厅2卫</b></td><td><b>4室2厅2卫</b></td><td><span class="delta-up">+1 室</span>：多的是多功能房，不是多一间标准卧室</td></tr>
+        <tr><td>外廓尺寸（图源标注）</td><td>面宽 9800 × 进深 11800 mm</td><td>面宽 11000 × 进深 13850 mm</td><td><span class="delta-up">宽 +1200 / 深 +2050 mm</span>；轴线外廓，不是净尺寸</td></tr>
+        <tr><td>建筑面积</td><td>86.0</td><td>105.0</td><td><span class="delta-up">+19.0㎡（+22.1%）</span></td></tr>
+        <tr><td>图源实得面积 *</td><td>94.6</td><td>116.1</td><td><span class="delta-up">+21.5㎡（+22.7%）</span>；不是产证面积</td></tr>
+        <tr><td>图源赠送面积 *</td><td>34.9</td><td>34.5</td><td><span class="delta-down">−0.4㎡（−1.1%）</span>；总量基本持平</td></tr>
+        <tr><td>图源标示率 *</td><td>110.0%</td><td>110.6%</td><td><span class="delta-up">+0.6pp</span>；旧四户“套内得房率”是另一套口径，不混排</td></tr>
+        <tr><td>客餐厅（图源合写）</td><td>34.8</td><td>37.4</td><td><span class="delta-up">+2.6㎡（+7.5%）</span>；不硬拆成客厅、餐厅</td></tr>
+        <tr><td>主卧</td><td>13.9</td><td>14.9</td><td><span class="delta-up">+1.0㎡（+7.2%）</span>；两户均为带主卫套房</td></tr>
+        <tr><td>次卧A（图源“次卧1”）</td><td>7.8<small>2600×3000</small></td><td>9.6<small>2950×3250</small></td><td><span class="delta-up">+1.8㎡（+23.1%）</span>；听溪明显更从容</td></tr>
+        <tr><td>次卧B（图源“次卧2”）</td><td>7.4<small>约2700×2750</small></td><td>9.3<small>约2900×3200</small></td><td><span class="delta-up">+1.9㎡（+25.7%）</span>；拾光这间偏小，宜儿童房/书房</td></tr>
+        <tr><td>多功能室</td><td>—<small>无此独立房间</small></td><td>9.5<small>约2850×3350</small></td><td><span class="delta-up">+9.5㎡</span>；靠入户，是“第 4 室”的唯一来源</td></tr>
+        <tr><td>厨房</td><td>5.0 *</td><td>6.0</td><td><span class="delta-up">+1.0㎡（+20.0%）</span>；两户都属紧凑厨房</td></tr>
+        <tr><td>主卫</td><td>4.7</td><td>5.4</td><td><span class="delta-up">+0.7㎡（+14.9%）</span></td></tr>
+        <tr><td>公卫（图源“客卫”）</td><td>4.7</td><td>4.6 *</td><td><span class="delta-down">−0.1㎡（−2.1%）</span>；基本同档</td></tr>
+        <tr><td>玄关</td><td>5.3</td><td>6.5</td><td><span class="delta-up">+1.2㎡（+22.6%）</span>；听溪玄关轮廓不规则</td></tr>
+        <tr><td>过道</td><td>3.4</td><td>3.5</td><td><span class="delta-up">+0.1㎡（+2.9%）</span></td></tr>
+        <tr><td>阳台</td><td>8.4 *<small>图源“景观阳台”</small></td><td>4.7<small>图源“阳台”</small></td><td><span class="delta-down">−3.7㎡（−44.0%）</span>；仅图源标注值，实际可用边界须现场核</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px;line-height:1.8">* 拾光厨房面积被虚线压住、阳台面积被水印压住，分别按可辨读的 <b>5.0 / 8.4㎡</b> 录入；听溪客卫字迹略糊，按可辨读的 <b>4.6㎡</b> 录入。分室标注合计约：拾光 95.4㎡、听溪 111.4㎡，与图源实得 94.6 / 116.1㎡并不完全相等（听溪差 4.7㎡），说明还有未分室标注或口径差异。</p>
+
+  <div class="insight-grid">
+    <div class="insight-card pick-s">
+      <h4>拾光 86：把面积压在公共区与阳台</h4>
+      <p class="lead">更适合：想把建面门槛控在 86㎡档，三间真卧室已够用，更看重客厅和景观阳台的人。</p>
+      <ul>
+        <li><b>三间都是卧室</b>：主卧 13.9、次卧 7.8 / 7.4㎡（图源口径），没有拿书房凑第三室。</li>
+        <li><b>公共区不缩水</b>：客餐厅 34.8㎡、景观阳台 8.4㎡；比听溪分别少 2.6 / 多 3.7㎡。</li>
+        <li><b>要接受的短板</b>：两间次卧小、厨房 5.0㎡、客卫 4.7㎡；图源未标收纳量，衣柜/家政柜要重点排。</li>
+        <li><b>装修提示</b>：小次卧优先做通高柜/榻榻米前先量净尺寸；8.4㎡阳台能否封、能否洗烘，须先核物业与合同。</li>
+      </ul>
+    </div>
+    <div class="insight-card pick-t">
+      <h4>听溪 105：多买一间弹性房 + 更均衡的卧室</h4>
+      <p class="lead">更适合：确实需要独立书房 / 客房 / 兴趣房，且希望次卧长期住人不局促的人。</p>
+      <ul>
+        <li><b>贵在“多一间 + 都大一点”</b>：多功能房 +9.5㎡，两间次卧各 +1.8 / +1.9㎡，主卧 +1.0㎡，厨房 +1.0㎡。</li>
+        <li><b>“第 4 室”在入户旁</b>：9.5㎡、北向、靠玄关，作书房/客房/电竞房顺手，但私密与隔音弱于走廊卧室区。</li>
+        <li><b>并不是得房率更高</b>：图源标示率仅高 0.6pp，赠送标注还少 0.4㎡；别用“赠送更多”作购买理由。</li>
+        <li><b>要接受的代价</b>：图源阳台缩到 4.7㎡、总进深加深到 13.85m；总价门槛抬高，长期居住/改造前要实测采光与收纳。</li>
+      </ul>
+    </div>
+    <div class="insight-card pick-c">
+      <h4>两户共同的 4 个风险点</h4>
+      <p class="lead">以下是签约/装修前该逐条问清的，不是已确认的缺陷：</p>
+      <ul>
+        <li><b>面积口径</b>：要求销售给带章户型图/面积计算书；图源“实得”不能写进合同，也不能替代套内实测。</li>
+        <li><b>赠送虚线</b>：两图都有全赠送/半赠送粗虚线，但图例分辨率有限；本页不逐段判赠性质，更不当作可拆改、可封窗面积。</li>
+        <li><b>实际采光</b>：图面上北侧有窗、南侧有阳台或卧室，不等于一定南北通透；楼栋、朝向、遮挡需现场分时段看。</li>
+        <li><b>带卷尺量五处</b>：次卧短边、厨房操作台长、客卫能否干湿分离/放洗烘、阳台净进深、多功能房放床后余量。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="method-box">
+    <h3>🧭 这道题怎么选（只看产品，不替你算总价）</h3>
+    <p><b>预算敏感 + 三间卧室够住 + 喜欢大阳台：</b>拾光的建面门槛低 19㎡，公共区仍有 34.8㎡客餐厅 + 8.4㎡景观阳台标注，是更偏“三房实用派”的选择；代价是两间次卧小。</p>
+    <p style="margin-top:8px"><b>需要独立书房/客房且次卧要住得舒展：</b>听溪的增量基本都看得见——两间次卧更大、主卧更大、多一间 9.5㎡多功能房。若只是因为“四房听起来更值”或“110.6% 比 110.0% 高”而选它，理由不成立。</p>
+    <p style="margin-top:8px">两户房型、价格、贷款与补贴资格是不同问题；本页只做户型对比，价格与政策不在本页推导。</p>
+  </div>
 </section>
 
 <section id="explorer">
   <h2><span class="emoji">🔍</span>按区域可视化对比</h2>
-  <p class="section-desc">点选区域，四个户型的同一空间会同时被红框高亮。红框位置为<strong>示意性标注</strong>，面积/尺寸为<strong>图纸标注值与换算/估算值</strong>，用于四户之间的相对比较。</p>
+  <p class="section-desc">点选区域，有同名空间的户型会同时被红框高亮。红框位置为<strong>示意性标注</strong>，面积/尺寸为<strong>图纸标注值与换算/估算值</strong>。金地铂樾两户图源只写“客餐厅”，不硬拆成客厅、餐厅；点击“客厅/餐厅”时它们会标为未单列。</p>
   <div class="region-selector" id="regionSelector"></div>
   <div class="plan-grid" id="overlayGrid"></div>
 
   <div class="zoom-section" id="zoomSection" style="display:none">
     <h3 id="zoomTitle">区域放大对比</h3>
     <div class="zoom-grid" id="zoomGrid"></div>
-    <table class="metrics-table" id="regionTable">
+    <div class="scroll-hint">表格可左右滑动查看全部户型 →</div>
+    <div class="table-scroll"><table class="metrics-table" id="regionTable">
       <thead><tr id="regionTableHead"><th>指标</th></tr></thead>
       <tbody id="regionTableBody"></tbody>
-    </table>
+    </table></div>
   </div>
 </section>
 
 <section id="metrics">
   <h2><span class="emoji">📊</span>核心量化指标总览</h2>
-  <p class="section-desc">绿色为该指标相对最优户。大局除数 = 建面÷(房+卫)，由真实数据精确计算；红尺蓝尺、LDKB、收纳率等由<strong>图纸尺寸推导</strong>（湖畔大观为估算），口径见页尾说明；收纳率/三通率仍含估算成分。</p>
+  <p class="section-desc">大局除数 = 建面÷(房+卫)，六户都用标题建面与房间数直接计算。红尺蓝尺、LDKB、收纳率、三通率、套内得房率是旧四户的<strong>图纸推导/估算</strong>（湖畔大观为估算）；<strong>金地铂樾两户没有同口径数据时直接留空、不编数、不参与该项排名</strong>，其图源实得/赠送/分室面积见上方专场。</p>
   <div class="legend">
     <span><i style="background:var(--jiaqi)"></i>宜居有嘉 · 嘉启 90㎡</span>
     <span><i style="background:var(--jiuyue)"></i>大家玖辰 · 玖月 106㎡</span>
     <span><i style="background:var(--jiayue)"></i>宜居有嘉 · 嘉悦 113㎡</span>
     <span><i style="background:var(--hupan)"></i>湖畔大观 · A² 98㎡</span>
+    <span><i style="background:var(--shiguang)"></i>金地铂樾 · 拾光 86㎡ <small>（图源第三方）</small></span>
+    <span><i style="background:var(--tingxi)"></i>金地铂樾 · 听溪 105㎡ <small>（图源第三方）</small></span>
   </div>
   <div class="bar-chart" id="barChart"></div>
 
-  <table class="metrics-table">
-    <thead><tr id="overallTableHead"><th>指标 / 说明</th></tr></thead>
-    <tbody id="overallTable"></tbody>
-  </table>
+  <div class="scroll-hint">表格可左右滑动查看六户指标 →</div>
+  <div class="table-scroll">
+    <table class="metrics-table">
+      <thead><tr id="overallTableHead"><th>指标 / 说明</th></tr></thead>
+      <tbody id="overallTable"></tbody>
+    </table>
+  </div>
 </section>
 
 <section id="scoring">
   <h2><span class="emoji">📚</span>逯薇指标体系评分</h2>
-  <p class="section-desc">满分 10 分，从显大、实用、收纳、功能、改造潜力五个维度打分。</p>
+  <p class="section-desc">满分 10 分，从显大、实用、收纳、功能、改造潜力五个维度打分。旧四户保留原评分；<strong>金地铂樾两户为基于本次供图的编辑初评</strong>（收纳/改造因无实测与结构图，保守给分），不是开发商数据。</p>
   <div class="score-grid" id="scoreGrid"></div>
 </section>
 
@@ -228,10 +412,12 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
   </div>
 </section>
 
+<!-- 本段为原四户的打通推演；金地铂樾两户未做结构推断 -->
 <section id="merge">
   <h2><span class="emoji">🧲</span>打通方案：客厅魔变（相邻房间并入客厅）</h2>
-  <p class="section-desc">规划前提：各户型客厅相邻房间（90=书房 / 106=灵动空间 / 113=书房 / 98=多功能室）拆除隔墙并入客厅，不再单独成房。户型变化：<strong>90 → 2房2卫，106 → 2房2卫，113 → 3房2卫，98 → 2房2卫</strong>。儿童房由原次卧承担——106 次卧 7.7㎡（高架床方案）、90 次卧 7.6㎡（同方案可复制）、113 次卧B 9.7㎡、98 书房/多功能室灵活补充。</p>
-  <table class="metrics-table">
+  <p class="section-desc">⚠️ 本段只保留<strong>原四户</strong>的打通推演；<strong>金地铂樾拾光 / 听溪不纳入</strong>——供图没有结构图或可判读的剪力墙信息，不能把虚线赠送范围当作可拆改依据。规划前提：各户型客厅相邻房间（90=书房 / 106=灵动空间 / 113=书房 / 98=多功能室）拆除隔墙并入客厅，不再单独成房。户型变化：<strong>90 → 2房2卫，106 → 2房2卫，113 → 3房2卫，98 → 2房2卫</strong>。儿童房由原次卧承担——106 次卧 7.7㎡（高架床方案）、90 次卧 7.6㎡（同方案可复制）、113 次卧B 9.7㎡、98 书房/多功能室灵活补充。</p>
+  <div class="scroll-hint">表格可左右滑动查看四户打通推演 →</div>
+  <div class="table-scroll"><table class="metrics-table">
     <thead><tr><th>指标 / 打通后</th><th>嘉启 90（并书房）</th><th>玖月 106（并灵动空间）</th><th>嘉悦 113（并书房）</th><th>湖畔 98（并多功能室）</th></tr></thead>
     <tbody>
       <tr><td>户型变化</td><td>3房 → <b class="best">2房2卫</b></td><td>3房 → <b class="best">2房2卫</b></td><td>4房 → <b>3房2卫</b></td><td>3房 → <b class="best">2房2卫</b></td></tr>
@@ -245,7 +431,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
       <tr><td>收纳</td><td>书房柜消失，约11%需补柜</td><td class="best">约30㎡收纳墙仍在（营销口径）</td><td>书房柜消失，约11%需补柜</td><td>多功能室柜消失，约12%需补柜</td></tr>
       <tr><td>结构可行性</td><td>图纸标注「承重墙归边」✅</td><td class="best">LDKB+X 本就是设计意图 ✅</td><td>图纸标注「承重墙归边」✅</td><td>分楼栋核实：*2#无剪力墙 / *5、11#有剪力墙 ⚠️</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="method-box">
     <h3>⚖️ 次卧/书房与客厅完全打通的优缺点</h3>
@@ -281,7 +467,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;bor
 </section>
 
 <footer>
-  <p><strong>数据来源与口径：</strong>房间尺寸来自四张户型图——玖月 106 为手写实测（净尺寸，开间×进深=面积自洽）；嘉启 90 / 嘉悦 113 为「仙爸探盘」CAD 标注（红=轴线含墙体，蓝=净使用尺寸）；<b>湖畔大观 A² 98 仅标注外框总尺寸（上8000/下9700/左7930/右10650mm），内部房间尺寸按外框比例估算</b>，误差大于前三户。非官方数据。净面积 ≈ 轴线尺寸每边扣约 0.12m 墙厚换算；红尺蓝尺、LDKB、收纳率、三通率为推导估算。</p>
+  <p><strong>数据来源与口径：</strong>旧四户房间尺寸来自四张户型图——玖月 106 为手写实测（净尺寸，开间×进深=面积自洽）；嘉启 90 / 嘉悦 113 为「仙爸探盘」CAD 标注；<b>湖畔大观 A² 98 仅标注外框总尺寸，内部房间尺寸按外框比例估算</b>。金地铂樾拾光 86 / 听溪 105 来自用户供图（水印“光谷毛哥说房”），为第三方测评图，非开发商或备案数据：图源标实得 94.6 / 116.1㎡、赠送 34.9 / 34.5㎡、第三列（疑为实得率）110.0% / 110.6%；分室面积按图示/轴线量级引用，<b>不是扣墙净面积，且与图源实得总额不能完全勾稽</b>。本页没有为这两户编造红尺、蓝尺、收纳率、三通率或套内得房率；大局除数按标题建面与房间数计算，LDKB 为图源客餐厅+厨房+阳台标注相加（拾光约 48.2㎡、听溪约 48.1㎡）。旧四户净面积 ≈ 轴线尺寸每边扣约 0.12m 墙厚换算；其余推导指标均为估算。</p>
   <p>分析方法参考逯薇《小家大变局》《小家越住越大1/2/3》。本页面仅为装修前期决策辅助，最终尺寸、面积、户型结构以开发商合同附图与现场实测为准。</p>
 </footer>
 
@@ -324,7 +510,7 @@ const PLANS = [
     },
     score:{显大:8.0,实用:7.5,收纳:7.0,功能:7.5,改造:7.5},
     pros:['南向三开间11米：客厅4600+书房3000+主卧3400','客厅+书房组成南向超7.6m横厅，与官方文案一致','90㎡段罕见双卫，两卫均1800×3200','主卧套房3400×4700：独卫+大容量衣帽间','一梯一户：候梯厅净5.7㎡+入户花园2700×2200'],
-    cons:['大局除数18.0，三户中最紧凑','北向次卧2800×3200（净约7.6㎡）偏小','餐厅仅2700×1800，独立餐区局促','厨房宽约2500为推算值，U型台面长度待核']
+    cons:['大局除数18.0，旧四户中最紧凑','北向次卧2800×3200（净约7.6㎡）偏小','餐厅仅2700×1800，独立餐区局促','厨房宽约2500为推算值，U型台面长度待核']
   },
   {
     id:'jiuyue',name:'玖月',proj:'大家玖辰',area:106,rooms:3,bath:2,theme:'LDKB+X超级聚厅',color:'#00e5ff',
@@ -364,7 +550,7 @@ const PLANS = [
     },
     score:{显大:9.0,实用:8.5,收纳:9.5,功能:8.0,改造:8.0},
     pros:['主卧3.3×5.25=17.3㎡净+步入式衣帽间，套房体验','客厅4.8×5.2=25㎡，LDKB+X聚厅（营销超57㎡建面）','灵动空间3×3可魔变：儿童房/书房/客房','营销约30㎡超级收纳，收纳率约32%远超12%基准','三开间朝南11.1米（3.3+3+4.8），采光面足'],
-    cons:['大局除数21.2但仅三房，房间数少于嘉悦113','次卧2.8×2.75=7.7㎡净，三户中最小','红尺约7.8m < 蓝尺约9.3m，进深感略强于面宽','两卫开间均1.75m，干湿分离需精打细算']
+    cons:['大局除数21.2但仅三房，房间数少于嘉悦113','次卧2.8×2.75=7.7㎡净，旧四户中最小','红尺约7.8m < 蓝尺约9.3m，进深感略强于面宽','两卫开间均1.75m，干湿分离需精打细算']
   },
   {
     id:'jiayue',name:'嘉·悦 B',proj:'宜居有嘉',area:113,rooms:4,bath:2,theme:'越住越大全配正四房',color:'#ffd600',
@@ -443,20 +629,120 @@ const PLANS = [
       '收纳':{area:11,note:'按12%基准估算'}
     },
     score:{显大:7.5,实用:8.0,收纳:7.0,功能:8.0,改造:7.5},
-    pros:['98㎡做三房两卫，大局除数19.6，比90/113宽松一档','南向三开间约9.7m：主卧+多功能室+客厅全部朝南','主卧套房：南向飘窗+独立衣帽间（约2.5㎡）','双卫分置，公卫带「安全间」适老应急设计','四户中唯一四叶草式全明：厨房/书房朝北，客厅/主卧朝南'],
-    cons:['图上无内部房间尺寸标注，全部为外框比例估算，误差大于前三户','红尺约6.8m，四户中最小，单客厅面宽一般','进深约10.65m偏深，中部餐厅/多功能室采光依赖南侧','分楼栋剪力墙位置不同（*2#无 / *5、11#有），改造可行性需按楼栋核实']
+    pros:['98㎡做三房两卫，大局除数19.6，比90/113宽松一档','南向三开间约9.7m：主卧+多功能室+客厅全部朝南','主卧套房：南向飘窗+独立衣帽间（约2.5㎡）','双卫分置，公卫带「安全间」适老应急设计','旧四户中唯一四叶草式全明：厨房/书房朝北，客厅/主卧朝南'],
+    cons:['图上无内部房间尺寸标注，全部为外框比例估算，误差大于前三户','红尺约6.8m，旧四户中最小，单客厅面宽一般','进深约10.65m偏深，中部餐厅/多功能室采光依赖南侧','分楼栋剪力墙位置不同（*2#无 / *5、11#有），改造可行性需按楼栋核实']
+  },
+  {
+    id:'shiguang',name:'铂樾·拾光',proj:'金地铂樾',area:86,rooms:3,bath:2,theme:'紧凑三房两卫',color:'#34d399',isNew:true,
+    img:'images/floorplan-boyue-shiguang-86.jpg',imgW:1387,imgH:1923,
+    tags:['3室2厅2卫','图源实得94.6㎡','图源实得率110.0%','景观阳台8.4㎡标注'],
+    source:{actual:94.6,gift:34.9,rate:110.0,rateLabel:'头得率',roomsSum:95.4},
+    regions:{
+      '玄关':{x:24.0,y:27.0,w:22.1,h:8.3,note:'北侧入户，厨房在东南侧'},
+      '厨房':{x:33.7,y:30.4,w:12.5,h:11.1,note:'图源标5.0㎡（数字被虚线压住，按可辨读值录）'},
+      '公卫':{x:46.1,y:36.5,w:9.8,h:11.3,note:'图源称“客卫”，4.7㎡'},
+      '次卧B':{x:56.2,y:36.5,w:16.3,h:11.3,note:'图源称“次卧2”，7.4㎡，北向小卧'},
+      '主卫':{x:72.5,y:36.5,w:10.1,h:11.3,note:'4.7㎡，位于主卧北侧'},
+      '客餐厅':{x:23.4,y:41.7,w:25.6,h:30.8,note:'图源合写“客餐厅”34.8㎡，不拆客厅/餐厅'},
+      '次卧A':{x:49.0,y:54.3,w:15.5,h:12.9,note:'图源称“次卧1”，7.8㎡'},
+      '主卧':{x:64.4,y:48.4,w:18.4,h:18.9,note:'13.9㎡，带主卫，图源有虚线赠送范围'},
+      '阳台':{x:23.6,y:72.5,w:40.2,h:6.9,note:'图源“景观阳台”8.4㎡，弧形转角'}
+    },
+    metrics:{
+      '套内估算':null,'得房率':null,'大局除数':17.2,'红尺(m)':null,'蓝尺(m)':null,
+      'LDKB面积':48.2,'主卧面积':13.9,'次卧A面积':7.8,'次卧B面积':7.4,'厨房面积':5.0,
+      '收纳估算':null,'收纳率':null,'三通率':null,'活力点位':null,
+      '采光面数':null,'南北通透':'图面不足判定'
+    },
+    roomMetrics:{
+      '玄关':{area:5.3,note:'图源标注 5.3㎡；位于北侧入口，厨房在其东南侧。面积是图源/轴线口径，不是净面积。'},
+      '厨房':{area:5.0,note:'图源标注 5.0㎡；数字被粗虚线压住，按可辨读的“5.0”录入。紧邻玄关，空间紧凑，操作台长度待实测。'},
+      '公卫':{area:4.7,width:1.7,depth:2.75,note:'图源称“客卫”，4.7㎡；约 1700×2750 轴积≈4.68㎡。图源计为明卫样式（北侧有窗线），实际通风需现场核。'},
+      '次卧B':{area:7.4,width:2.7,depth:2.75,note:'图源称“次卧2”，7.4㎡；约 2700×2750 轴积≈7.43㎡，北向。扣墙后更紧，更适合儿童房/书房，不宜按“标准大次卧”理解。'},
+      '主卫':{area:4.7,width:1.7,depth:2.75,note:'图源 4.7㎡；约 1700×2750 轴积≈4.68㎡，在主卧北侧，构成套房。'},
+      '客餐厅':{area:34.8,note:'图源合并标注“客餐厅”34.8㎡，没有再拆客厅/餐厅；南接景观阳台。它是两户共同的公共区，比听溪小 2.6㎡。'},
+      '次卧A':{area:7.8,width:2.6,depth:3.0,note:'图源称“次卧1”，7.8㎡；2600×3000 轴积=7.8㎡，位于客厅与主卧之间、南侧紧邻阳台。面积偏紧凑，需按实测排床与柜。'},
+      '主卧':{area:13.9,width:3.15,depth:4.4,note:'图源 13.9㎡；约 3150×4400 轴积≈13.86㎡，带主卫，南侧有窗；图内下半部有虚线赠送范围，不能直接当可拆改面积。'},
+      '阳台':{area:8.4,width:6.65,depth:1.3,note:'图源“景观阳台”8.4㎡；轴宽 6650、进深图标注约 1300，东南角弧形。面积数字被水印压住，按可辨读的 8.4 录入；能否封窗/洗烘须核物业与合同。'},
+      '过道':{area:3.4,note:'图源标注 3.4㎡，连接三间卧室与两卫，面积较小。'}
+    },
+    score:{显大:7.5,实用:7.8,收纳:6.0,功能:7.8,改造:7.0},
+    pros:[
+      '建面 86.0㎡做 3室2厅2卫；图源实得 94.6㎡、标示率 110.0%（第三方图源口径，非合同得房率）',
+      '三间都是独立卧室，没有拿多功能房凑第三室；主卧 13.9㎡带主卫',
+      '客餐厅合并标注 34.8㎡ + 景观阳台 8.4㎡，公共区与阳台在同系列里不缩水',
+      '玄关 5.3㎡、厨房 5.0㎡紧邻北侧入户，归家与采购动线短（按图面判断）'
+    ],
+    cons:[
+      '次卧 7.8 / 7.4㎡是图源轴线量级，扣墙后更小；成人长期住或放双人床要先实测',
+      '厨房 5.0㎡、客卫 4.7㎡偏紧凑，图源未标收纳量，衣柜/家政柜要重点排',
+      '景观阳台 8.4㎡与厨房 5.0㎡的数字受水印/虚线干扰，已按可辨读值录入，应拿原件复核',
+      '红尺/蓝尺、净得房率、收纳率、三通率没有同口径数据，本页不硬编'
+    ]
+  },
+  {
+    id:'tingxi',name:'铂樾·听溪',proj:'金地铂樾',area:105,rooms:4,bath:2,theme:'三卧+多功能四房',color:'#ff8a4c',isNew:true,roomNote:'标题4室含1间多功能房，不是4间标准卧室',
+    img:'images/floorplan-boyue-tingxi-105.jpg',imgW:1387,imgH:2042,
+    tags:['4室2厅2卫（含多功能房）','图源实得116.1㎡','图源实得率110.6%','主卧14.9㎡标注'],
+    source:{actual:116.1,gift:34.5,rate:110.6,rateLabel:'买得率',roomsSum:111.4},
+    regions:{
+      '多功能室':{x:53.1,y:24.5,w:17.2,h:14.1,note:'图源称“多功能房”，9.5㎡，靠入户'},
+      '玄关':{x:69.2,y:33.2,w:13.0,h:13.0,note:'6.5㎡，东北角入户，轮廓不规则'},
+      '厨房':{x:54.4,y:38.8,w:15.8,h:7.3,note:'6.0㎡，紧邻玄关，南接客餐厅'},
+      '主卫':{x:17.6,y:39.0,w:9.9,h:12.3,note:'5.4㎡，主卧套房北侧'},
+      '次卧B':{x:27.6,y:39.2,w:16.6,h:12.1,note:'图源称“次卧2”，9.3㎡，北向'},
+      '公卫':{x:44.3,y:40.5,w:9.6,h:10.8,note:'图源称“客卫”，按可辨读值4.6㎡'},
+      '主卧':{x:17.7,y:52.6,w:19.3,h:15.7,note:'14.9㎡，带主卫，图源有虚线赠送范围'},
+      '次卧A':{x:37.1,y:53.6,w:17.1,h:14.7,note:'图源称“次卧1”，9.6㎡'},
+      '客餐厅':{x:54.4,y:46.1,w:26.0,h:22.2,note:'图源合写“客餐厅”37.4㎡，不拆客厅/餐厅'},
+      '阳台':{x:36.0,y:72.1,w:44.7,h:7.4,note:'图源“阳台”4.7㎡，弧形转角，图注进深约1250'}
+    },
+    metrics:{
+      '套内估算':null,'得房率':null,'大局除数':17.5,'红尺(m)':null,'蓝尺(m)':null,
+      'LDKB面积':48.1,'主卧面积':14.9,'次卧A面积':9.6,'次卧B面积':9.3,'厨房面积':6.0,
+      '收纳估算':null,'收纳率':null,'三通率':null,'活力点位':null,
+      '采光面数':null,'南北通透':'图面不足判定'
+    },
+    roomMetrics:{
+      '多功能室':{area:9.5,width:2.85,depth:3.35,note:'图源称“多功能房”，9.5㎡；约 2850×3350 轴积≈9.55㎡，北向、靠入户，有两个朝向的窗线。它是标题“4室”中的第 4 室，不在卧室走廊区内；作书房/客房前先实测放床余量和隔音。'},
+      '玄关':{area:6.5,note:'图源 6.5㎡；东北角入户，紧邻多功能房与厨房，外轮廓不规则；面积为图源/轴线口径。'},
+      '厨房':{area:6.0,note:'图源 6.0㎡；紧邻玄关，南侧向客餐厅方向开口，比拾光厨房大 1.0㎡，但仍是紧凑厨房，台面长度待实测。'},
+      '主卫':{area:5.4,width:1.7,depth:3.2,note:'图源 5.4㎡；约 1700×3200 轴积≈5.44㎡，在西北角、紧邻主卧北侧，比拾光主卫大 0.7㎡。'},
+      '次卧B':{area:9.3,width:2.9,depth:3.2,note:'图源称“次卧2”，9.3㎡；约 2900×3200 轴积≈9.28㎡，北向。比拾光次卧2 标注大 1.9㎡，更接近可长期居住的次卧。'},
+      '公卫':{area:4.6,width:1.7,depth:2.7,note:'图源称“客卫”，字迹略糊，按可辨读的 4.6㎡ 录入；约 1700×2700 轴积≈4.59㎡。位于次卧2 东侧、靠近过道与厨房，干湿分离和洗烘位需实测。'},
+      '主卧':{area:14.9,width:3.35,depth:4.45,note:'图源 14.9㎡；宽约 3350（由总宽 11000−7650 推得）×4450≈14.9㎡，西南侧带主卫。比拾光主卧标注大 1.0㎡，图内西/南侧有虚线范围。'},
+      '次卧A':{area:9.6,width:2.95,depth:3.25,note:'图源称“次卧1”，9.6㎡；2950×3250 轴积≈9.59㎡，位于主卧与客餐厅之间、南侧朝向阳台一侧。比拾光同功能房大 1.8㎡，但南侧紧邻阳台/客厅，遮光与私密需现场看。'},
+      '客餐厅':{area:37.4,note:'图源合并标注“客餐厅”37.4㎡，没有再拆客厅/餐厅；位于东侧/东南、南接阳台。比拾光客餐厅标注大 2.6㎡，是全户最大空间。'},
+      '阳台':{area:4.7,width:7.65,depth:1.25,note:'图源“阳台”4.7㎡；轴宽 7650、进深图标注约 1250，西南角弧形。4.7 与 7.65×1.25≈9.56 不符，疑按半面积或另有口径，不能直接与拾光的 8.4㎡当净使用面积比；实际封闭/使用边界须现场确认。'},
+      '过道':{area:3.5,note:'图源标注 3.5㎡，连接主卧、次卧1、次卧2 与公卫，比拾光过道标注约大 0.1㎡。'}
+    },
+    score:{显大:8.0,实用:8.8,收纳:6.5,功能:8.8,改造:7.5},
+    pros:[
+      '图源实得 116.1㎡、标示率 110.6%；比拾光只多 19.0㎡建面，图源实得多 21.5㎡',
+      '三间卧室 + 1间多功能房：主卧 14.9、次卧 9.6 / 9.3㎡，同功能房间均大于拾光',
+      '多功能房 9.5㎡靠入户且两面有窗线，可做书房/客房/兴趣房，是“第4室”的来源',
+      '客餐厅 37.4㎡、厨房 6.0㎡、玄关 6.5㎡，比拾光分别大 2.6 / 1.0 / 1.2㎡'
+    ],
+    cons:[
+      '“四房”实为三卧+一间多功能房，并非四间标准卧室；它靠玄关，私密与隔音弱于走廊卧室区',
+      '图源阳台面积仅 4.7㎡，比拾光 8.4㎡标注少 3.7㎡；两户虚线赠送范围的实际可用边界都需核合同与现场',
+      '公卫 4.6㎡比拾光略小，厨房 6.0㎡仍偏紧凑；图源未标收纳，四间房意味着更多柜体与家具预算',
+      '总进深轴 13850mm，比拾光 11800mm 深约 2050mm；中部过道与北侧房间的日照、通风需实地看'
+    ]
   }
 ];
 
-const REGION_ORDER = ['主卧','次卧A','次卧B','书房','灵动空间','多功能室','客厅','餐厅','厨房','主卫','公卫','玄关','阳台','收纳','衣帽间','候梯厅','入户花园','电梯前厅'];
+const REGION_ORDER = ['主卧','次卧A','次卧B','书房','灵动空间','多功能室','客厅','餐厅','客餐厅','厨房','主卫','公卫','玄关','阳台','收纳','衣帽间','候梯厅','入户花园','电梯前厅'];
 const REGION_LABELS = {
   '主卧':'主卧','次卧A':'次卧①','次卧B':'次卧②','次卧C':'次卧③',
   '书房':'书房','灵动空间':'灵动空间','多功能室':'多功能室','衣帽间':'衣帽间',
-  '客厅':'客厅','餐厅':'餐厅','厨房':'厨房',
+  '客厅':'客厅','餐厅':'餐厅','客餐厅':'客餐厅','厨房':'厨房',
   '主卫':'主卫','公卫':'公卫','卫生间':'卫生间',
   '玄关':'玄关','阳台':'阳台','收纳':'收纳',
   '候梯厅':'候梯厅','入户花园':'入户花园','电梯前厅':'电梯前厅'
 };
+
+function isNum(v){ return typeof v === 'number' && Number.isFinite(v); }
 
 function renderTableHead(trId){
   const tr = document.getElementById(trId);
@@ -471,24 +757,31 @@ function renderPlanGrid(){
   container.innerHTML = PLANS.map(p=>{
     const major = p.metrics;
     const dajuClass = major['大局除数']>=22?'good':(major['大局除数']>=19?'warn':'bad');
-    const shounaClass = major['收纳率']>=0.12?'good':'warn';
+    const shounaClass = isNum(major['收纳率']) ? (major['收纳率']>=0.12?'good':'warn') : 'muted';
+    const titleSmall = p.isNew ? '' : `<small style="font-size:14px;color:var(--muted);font-weight:600"> · ${p.proj}</small>`;
+    const footerRows = p.isNew ? `
+        <div class="spec-row"><span>图源实得面积 *</span><span class="val good">${p.source.actual}㎡</span></div>
+        <div class="spec-row"><span>图源赠送面积 *</span><span class="val">${p.source.gift}㎡</span></div>
+        <div class="spec-row"><span>图源标示率 *</span><span class="val">${p.source.rate.toFixed(1)}%</span></div>
+        <div class="spec-row"><span>第三方测评图源</span><span class="val muted">非合同 / 非备案口径</span></div>` : `
+        <div class="spec-row"><span>收纳率</span><span class="val ${shounaClass}">约 ${(major['收纳率']*100).toFixed(1)}%</span></div>
+        <div class="spec-row"><span>红尺 / 蓝尺</span><span class="val">约 ${major['红尺(m)']}m / 约 ${major['蓝尺(m)']}m</span></div>`;
     return `
     <div class="plan-card ${p.id}">
       <div class="plan-header">
-        <h3>${p.name}<small style="font-size:14px;color:var(--muted);font-weight:600"> · ${p.proj}</small></h3>
+        <h3>${p.name}${titleSmall}${p.isNew?'<span class="source-chip">新增 · 第三方图源</span>':''}</h3>
         <div class="area">${p.area}<span>㎡ · ${p.theme}</span></div>
         <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
       </div>
       <div class="image-box" style="padding-bottom:${(p.imgH/p.imgW*100).toFixed(2)}%">
         ${createLoadingHTML('户型图加载中…')}
-        <img src="${p.img}" alt="${p.name}户型图" onload="this.style.opacity=1" onerror="this.onerror=null;this.src='';this.parentElement.querySelector('.img-loading').textContent='图片加载失败，请刷新'" style="opacity:0;transition:opacity .4s">
+        <img src="${p.img}" alt="${p.proj}${p.name} ${p.area}㎡户型图" onload="this.style.opacity=1" onerror="this.onerror=null;this.src='';this.parentElement.querySelector('.img-loading').textContent='图片加载失败，请刷新'" style="opacity:0;transition:opacity .4s">
       </div>
       <div class="plan-footer">
-        <div class="spec-row"><span>房间/卫生间</span><span class="val">${p.rooms}房${p.bath}卫</span></div>
+        <div class="spec-row"><span>房间/卫生间</span><span class="val">${p.rooms}房${p.bath}卫${p.roomNote?`<span class="spec-hint">${p.roomNote}</span>`:''}</span></div>
         <div class="spec-row"><span>大局除数</span><span class="val ${dajuClass}">${major['大局除数'].toFixed(1)}</span></div>
-        <div class="spec-row"><span>LDKB面积</span><span class="val good">约 ${major['LDKB面积']}㎡</span></div>
-        <div class="spec-row"><span>收纳率</span><span class="val ${shounaClass}">约 ${(major['收纳率']*100).toFixed(1)}%</span></div>
-        <div class="spec-row"><span>红尺 / 蓝尺</span><span class="val">约 ${major['红尺(m)']}m / 约 ${major['蓝尺(m)']}m</span></div>
+        <div class="spec-row"><span>LDKB面积${p.isNew?' *':''}</span><span class="val good">约 ${major['LDKB面积']}㎡</span></div>
+        ${footerRows}
       </div>
     </div>`;
   }).join('');
@@ -540,28 +833,48 @@ function selectRegion(region){
   setTimeout(()=>zs.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
 }
 
+// object-fit:cover 时把目标区域中心映射为 CSS object-position 百分比（横图裁宽、竖图裁高）
+function coverObjectPosition(p,r){
+  const cx = (r.x + r.w/2) / 100;
+  const cy = (r.y + r.h/2) / 100;
+  const aspect = p.imgW / p.imgH;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  if(aspect < 1){
+    const visible = aspect;
+    const py = clamp((cy - visible/2) / (1 - visible));
+    return `50% ${(py*100).toFixed(1)}%`;
+  }
+  if(aspect > 1){
+    const visible = 1/aspect;
+    const px = clamp((cx - visible/2) / (1 - visible));
+    return `${(px*100).toFixed(1)}% 50%`;
+  }
+  return '50% 50%';
+}
+
 function renderZoom(region){
   const title = document.getElementById('zoomTitle');
-  title.textContent = `「${REGION_LABELS[region]||region}」四户放大对比`;
+  const matched = PLANS.filter(p=>p.regions[region]).length;
+  title.textContent = `「${REGION_LABELS[region]||region}」跨户型放大对照 · ${PLANS.length}户中${matched}户有同名空间`;
   const grid = document.getElementById('zoomGrid');
   grid.innerHTML = PLANS.map(p=>{
     const r = p.regions[region];
     const rm = p.roomMetrics[region] || {area:'-',note:'该户型未明确标注此区域'};
-    let pos = '50% 50%';
-    if(r){
-      const cx = r.x + r.w/2;
-      const cy = r.y + r.h/2;
-      pos = `${cx}% ${cy}%`;
-    }
+    const pos = r ? coverObjectPosition(p,r) : '50% 50%';
+    const cropHTML = r
+      ? `<img src="${p.img}" alt="${p.proj}${p.name} ${region}位置放大示意" style="object-position:${pos}">`
+      : `<div class="crop-missing"><span>该户型图源未单列</span><b>「${REGION_LABELS[region]||region}」</b><span>不硬拆、不猜测</span></div>`;
+    const dimText = rm.width
+      ? (p.isNew ? `图源轴距约 ${rm.width}m × ${rm.depth}m<br>` : `面宽约 ${rm.width}m · 进深约 ${rm.depth}m<br>`)
+      : '';
     return `
     <div class="zoom-card ${p.id}">
       <div class="zh" style="color:${p.color}">${p.name}</div>
-      <div class="crop-wrap">
-        <img src="${p.img}" style="object-position:${pos}">
-      </div>
+      <div class="crop-wrap">${cropHTML}</div>
       <div class="crop-desc">
         <strong>${rm.area!=='-'?'约 '+rm.area+'㎡':'—'}</strong>
-        ${rm.width?`面宽约 ${rm.width}m · 进深约 ${rm.depth}m<br>`:''}
+        ${p.isNew&&r?'<span class="source-chip">第三方图源分室标注</span><br>':''}
+        ${dimText}
         ${rm.note}
       </div>
     </div>`;
@@ -570,11 +883,12 @@ function renderZoom(region){
   const tbody = document.getElementById('regionTableBody');
   const rows = [
     ['面积 (㎡)', p=>p.roomMetrics[region]?.area?'约 '+p.roomMetrics[region].area+'㎡':'—'],
-    ['面宽 (m)', p=>p.roomMetrics[region]?.width?'约 '+p.roomMetrics[region].width+'m':'—'],
-    ['进深 (m)', p=>p.roomMetrics[region]?.depth?'约 '+p.roomMetrics[region].depth+'m':'—'],
-    ['占套内比', p=>{
+    ['面宽 / 图示轴距 (m)', p=>p.roomMetrics[region]?.width?'约 '+p.roomMetrics[region].width+'m':'—'],
+    ['进深 / 图示轴距 (m)', p=>p.roomMetrics[region]?.depth?'约 '+p.roomMetrics[region].depth+'m':'—'],
+    ['面积占比 <small>旧户÷套内估算；铂樾÷图源实得</small>', p=>{
       const a = p.roomMetrics[region]?.area;
-      return a?('约 '+((a/p.metrics['套内估算'])*100).toFixed(1)+'%'):'—';
+      const base = isNum(p.metrics['套内估算']) ? p.metrics['套内估算'] : p.source?.actual;
+      return isNum(a)&&isNum(base) ? ('约 '+((a/base)*100).toFixed(1)+'%') : '—';
     }],
     ['户型说明', p=>p.roomMetrics[region]?.note||'—']
   ];
@@ -586,28 +900,30 @@ function renderZoom(region){
 
 function renderBarChart(){
   const metrics = [
-    {key:'大局除数',max:25,unit:'',note:'≥22标准'},
-    {key:'红尺(m)',max:12,unit:'m',note:'≥6m佳'},
-    {key:'LDKB面积',max:65,unit:'㎡',note:'越大越显大'},
-    {key:'收纳率',max:0.35,unit:'%',note:'≥12%佳',fmt:v=>(v*100).toFixed(0)+'%'},
-    {key:'三通率',max:0.8,unit:'%',note:'≥30%佳',fmt:v=>(v*100).toFixed(0)+'%'},
-    {key:'得房率',max:1,unit:'%',note:'四代宅高得房',fmt:v=>(v*100).toFixed(0)+'%'}
+    {key:'大局除数',label:'大局除数',max:25,unit:'',note:'数值越大越宽松',scope:'六户统一公式：标题建面 ÷（房间数 + 卫生间数）；金地铂樾 86÷5=17.2、105÷6=17.5，说明房间多、面积紧。'},
+    {key:'红尺(m)',label:'红尺',max:12,unit:'m',note:'最大面宽视距，估算',scope:'仅旧四户有本页推导值；金地铂樾图源只给分室与轴线尺寸，未做红尺估算，留空不排名。'},
+    {key:'LDKB面积',label:'LDKB面积',max:65,unit:'㎡',note:'客餐厨阳一体面积',scope:'金地铂樾 = 图源“客餐厅 + 厨房 + 阳台”标注相加：拾光 34.8+5.0+8.4≈48.2㎡；听溪 37.4+6.0+4.7≈48.1㎡。分室均为图源口径。'},
+    {key:'收纳率',label:'收纳率',max:0.35,unit:'%',note:'≥12%佳',fmt:v=>(v*100).toFixed(0)+'%',scope:'仅旧四户有收纳估算；金地铂樾图源未标收纳量，留空不排名，不拿“没标”当“没有”。'},
+    {key:'三通率',label:'三通率',max:0.8,unit:'%',note:'≥30%佳',fmt:v=>(v*100).toFixed(0)+'%',scope:'仅旧四户有估算；金地铂樾无三通面积测绘，不拿“南北都有窗线”直接判成三通率。'},
+    {key:'得房率',label:'套内得房率（估算）',max:1,unit:'%',note:'旧四户：套内估算÷建面',fmt:v=>(v*100).toFixed(0)+'%',scope:'仅旧四户有本页估算得房率。金地铂樾图源的 110.0% / 110.6% 是“实得÷建面”的另一套口径，已单列在专场，不能与这条混排。'}
   ];
   const container = document.getElementById('barChart');
   container.innerHTML = metrics.map(m=>{
-    const label = `${m.key}<small>${m.note}</small>`;
+    const label = `${m.label}<small>${m.note}</small>`;
+    const available = PLANS.filter(p=>isNum(p.metrics[m.key]));
     return `<div class="bar-row">
       <div class="bar-label">${label}</div>
       <div class="bar-group">
-        ${PLANS.map((p,i)=>{
+        ${available.map(p=>{
           const v = p.metrics[m.key];
           const pct = Math.min(100, (v/m.max)*100);
           const display = '约 ' + (m.fmt ? m.fmt(v) : v + m.unit);
           const short = pct < 22 ? 'short' : '';
-          return `<div class="bar-track" title="${p.name}: ${display}">
+          return `<div class="bar-track" title="${p.name} ${p.area}㎡：${display}" role="img" aria-label="${p.name} ${display}">
             <div class="bar ${short}" style="width:0%;background:${p.color}" data-width="${pct.toFixed(1)}"><span>${display}</span></div>
           </div>`;
         }).join('')}
+        <div class="bar-scope">${m.scope}</div>
       </div>
     </div>`;
   }).join('');
@@ -620,18 +936,21 @@ function renderBarChart(){
 function renderOverallTable(){
   const rows = [
     ['建筑面积', p=>p.area+'㎡'],
-    ['套内估算', p=>'约 '+p.metrics['套内估算']+'㎡'],
-    ['得房率', p=>'约 '+(p.metrics['得房率']*100).toFixed(0)+'%'],
-    ['房间/卫生间', p=>p.rooms+'房'+p.bath+'卫'],
+    ['套内估算 <small>仅旧四户：本页按图纸估算</small>', p=>isNum(p.metrics['套内估算'])?'约 '+p.metrics['套内估算']+'㎡':'—<small>图源无统一套内口径</small>'],
+    ['得房率（本页估算）<small>套内估算 ÷ 建面</small>', p=>isNum(p.metrics['得房率'])?'约 '+(p.metrics['得房率']*100).toFixed(0)+'%':'—<small>不与图源实得率混算</small>'],
+    ['图源实得面积 * <small>仅金地铂樾，第三方口径</small>', p=>p.source?p.source.actual+'㎡':'—'],
+    ['图源赠送面积 *', p=>p.source?p.source.gift+'㎡':'—'],
+    ['图源标示率 * <small>原图字样“头得率 / 买得率”，疑为实得率</small>', p=>p.source?p.source.rate.toFixed(1)+'%':'—'],
+    ['房间/卫生间', p=>p.rooms+'房'+p.bath+'卫'+(p.id==='tingxi'?'<small>标题4室 = 3间卧室 + 1间多功能房</small>':'')],
     ['大局除数 <small>建面÷(房+卫)</small>', p=>p.metrics['大局除数'].toFixed(1)],
-    ['红尺 <small>最大面宽视距</small>', p=>'约 '+p.metrics['红尺(m)']+'m'],
-    ['蓝尺 <small>最大进深视距</small>', p=>'约 '+p.metrics['蓝尺(m)']+'m'],
-    ['LDKB面积', p=>'约 '+p.metrics['LDKB面积']+'㎡'],
-    ['三通率 <small>三通面积÷(建面×0.8)</small>', p=>'约 '+(p.metrics['三通率']*100).toFixed(0)+'%'],
-    ['收纳估算', p=>'约 '+p.metrics['收纳估算']+'㎡'],
-    ['收纳率 <small>收纳÷套内</small>', p=>'约 '+(p.metrics['收纳率']*100).toFixed(1)+'%'],
-    ['活力点位数', p=>p.metrics['活力点位']+'个'],
-    ['采光面数', p=>p.metrics['采光面数']+'面'],
+    ['红尺 <small>旧四户最大面宽视距，推导估算</small>', p=>isNum(p.metrics['红尺(m)'])?'约 '+p.metrics['红尺(m)']+'m':'—<small>待实测，不编数</small>'],
+    ['蓝尺 <small>旧四户最大进深视距，推导估算</small>', p=>isNum(p.metrics['蓝尺(m)'])?'约 '+p.metrics['蓝尺(m)']+'m':'—<small>待实测；图源仅给外廓轴尺寸</small>'],
+    ['LDKB面积 <small>铂樾 = 图源客餐厅 + 厨房 + 阳台</small>', p=>isNum(p.metrics['LDKB面积'])?'约 '+p.metrics['LDKB面积']+'㎡':'—'],
+    ['三通率 <small>旧四户估算：三通面积÷(建面×0.8)</small>', p=>isNum(p.metrics['三通率'])?'约 '+(p.metrics['三通率']*100).toFixed(0)+'%':'—<small>图源无同口径</small>'],
+    ['收纳估算', p=>isNum(p.metrics['收纳估算'])?'约 '+p.metrics['收纳估算']+'㎡':'—<small>图源未标注</small>'],
+    ['收纳率 <small>旧四户：收纳÷套内</small>', p=>isNum(p.metrics['收纳率'])?'约 '+(p.metrics['收纳率']*100).toFixed(1)+'%':'—<small>图源未标注</small>'],
+    ['活力点位数', p=>isNum(p.metrics['活力点位'])?p.metrics['活力点位']+'个':'—'],
+    ['采光面数', p=>isNum(p.metrics['采光面数'])?p.metrics['采光面数']+'面':'—<small>未逐面测绘</small>'],
     ['南北通透', p=>p.metrics['南北通透']]
   ];
   const tbody = document.getElementById('overallTable');
